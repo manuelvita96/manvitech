@@ -1,5 +1,6 @@
 ---
 title: "Web agency a Castelfranco di Sotto: siti internet e SEO"
+seoTitle: "Web agency a Castelfranco di Sotto: siti e SEO"
 description: "Progettiamo siti internet e strategie SEO per attività commerciali, artigiani e aziende di Castelfranco di Sotto."
 city: "Castelfranco di Sotto"
 pageType: "city"

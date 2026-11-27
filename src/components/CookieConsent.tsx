@@ -60,28 +60,32 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[100] p-4 sm:p-6" role="dialog" aria-live="polite" aria-label="Preferenze cookie">
+    <div className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-6" role="dialog" aria-live="polite" aria-label="Preferenze cookie">
       <div
-        className="mx-auto max-w-3xl rounded-3xl border border-ink-100 bg-white/95 p-6 backdrop-blur-lg sm:p-7"
+        className="mx-auto max-w-3xl rounded-3xl border border-ink-100 bg-white/95 p-4 backdrop-blur-lg sm:p-7"
         style={{ boxShadow: '0 20px 60px -12px rgb(0 0 0 / 0.25)' }}
       >
         {!showDetails ? (
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             <div>
-              <h2 className="font-display text-base font-semibold text-ink-900">Un attimo, prima di continuare</h2>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-500">
-                Usiamo solo i cookie tecnici indispensabili per far funzionare il sito. Nessun cookie di profilazione o pubblicitario. Per le visite usiamo statistiche anonime e senza cookie.{' '}
+              <h2 className="hidden font-display text-base font-semibold text-ink-900 sm:block">Un attimo, prima di continuare</h2>
+              {/* Su mobile il testo è più corto: il banner non deve coprire mezzo schermo */}
+              <p className="max-w-xl text-sm leading-relaxed text-ink-500 sm:mt-1.5">
+                <span className="sm:hidden">Solo cookie tecnici e statistiche anonime, nessuna profilazione.</span>
+                <span className="hidden sm:inline">
+                  Usiamo solo i cookie tecnici indispensabili per far funzionare il sito. Nessun cookie di profilazione o pubblicitario. Per le visite usiamo statistiche anonime e senza cookie.
+                </span>{' '}
                 <a href="/cookie-policy" className="font-medium text-brand-600 hover:underline">Scopri di più</a>
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2.5">
-              <button type="button" onClick={() => setShowDetails(true)} className="btn-ghost !px-4 !py-2.5 text-sm">
+            <div className="grid shrink-0 grid-cols-2 items-center gap-2 sm:flex sm:gap-2.5">
+              <button type="button" onClick={() => setShowDetails(true)} className="order-last col-span-2 -mb-1 py-1.5 text-sm font-medium text-ink-500 underline decoration-dotted hover:text-brand-600 sm:order-none sm:mb-0 sm:px-2">
                 Personalizza
               </button>
-              <button type="button" onClick={rejectAll} className="btn-ghost !px-4 !py-2.5 text-sm">
+              <button type="button" onClick={rejectAll} className="btn-ghost whitespace-nowrap !px-3 !py-2.5 text-sm sm:!px-4">
                 Solo necessari
               </button>
-              <button type="button" onClick={acceptAll} className="btn-primary !px-5 !py-2.5 text-sm">
+              <button type="button" onClick={acceptAll} className="btn-primary whitespace-nowrap !px-3 !py-2.5 text-sm sm:!px-5">
                 Accetta tutti
               </button>
             </div>
@@ -93,7 +97,7 @@ export default function CookieConsent() {
               <div className="flex items-start justify-between gap-4 rounded-2xl border border-ink-100 p-4">
                 <div>
                   <p className="text-sm font-semibold text-ink-800">Necessari</p>
-                  <p class="mt-0.5 text-xs text-ink-500">Indispensabili per il funzionamento del sito. Sempre attivi.</p>
+                  <p className="mt-0.5 text-xs text-ink-500">Indispensabili per il funzionamento del sito. Sempre attivi.</p>
                 </div>
                 <span className="mt-0.5 shrink-0 rounded-full bg-ink-100 px-3 py-1 text-xs font-medium text-ink-500">
                   Sempre attivi

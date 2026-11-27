@@ -1,5 +1,6 @@
 ---
 title: "Manutenzione e assistenza"
+seoTitle: "Manutenzione e assistenza siti web"
 description: "Il sito non finisce il giorno del lancio. Ci pensiamo noi ad aggiornamenti, controlli e piccole modifiche, così tu non devi preoccupartene."
 icon: "shield"
 order: 5

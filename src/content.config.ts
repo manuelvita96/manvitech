@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Title per Google (senza " | Manvitech", aggiunto in automatico): se assente si usa title
+      seoTitle: z.string().max(48).optional(),
       description: z.string().max(160, 'La meta description dovrebbe stare sotto i 160 caratteri'),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
@@ -25,6 +27,7 @@ const localSeo = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/local-seo' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().max(48).optional(),
     description: z.string().max(160),
     city: z.string(),
     region: z.string().default('Toscana'),

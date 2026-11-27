@@ -1,5 +1,6 @@
 ---
 title: "Il tuo sito è pronto per Natale e Black Friday? 6 controlli da fare ora"
+seoTitle: "Natale e Black Friday: 6 controlli sul sito"
 description: "Velocità, mobile, carrello, email di conferma, orari e backup: i 6 controlli da fare sul sito o sul negozio online prima di Black Friday e Natale."
 pubDate: 2026-11-18
 category: "Consulenza"

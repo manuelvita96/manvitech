@@ -43,7 +43,7 @@ if (zone.data.latitude && zone.data.longitude) {
 }
 ---
 
-<Layout title={zone.data.title} description={zone.data.description} jsonLd={jsonLd}>
+<Layout title={zone.data.seoTitle ?? zone.data.title} description={zone.data.description} jsonLd={jsonLd}>
   <Breadcrumbs items={[{ label: 'Dove operiamo', href: '/zone' }, { label: zone.data.city, href: `/zone/${zone.id}` }]} />
   <article class="container-page py-10 sm:py-14">
     <div class="mx-auto max-w-2xl">

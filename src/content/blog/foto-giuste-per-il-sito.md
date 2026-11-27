@@ -1,5 +1,6 @@
 ---
 title: "Come scegliere le foto giuste per il tuo sito (senza spendere una fortuna)"
+seoTitle: "Come scegliere le foto giuste per il sito"
 description: "Consigli pratici per avere foto professionali sul sito senza budget da grande azienda: cosa evitare e cosa vale davvero la pena fare."
 pubDate: 2026-07-05
 category: "Design"

@@ -1,5 +1,6 @@
 ---
 title: "SEO e visibilità"
+seoTitle: "Consulenza SEO e posizionamento su Google"
 description: "Ottimizzazione per i motori di ricerca e per gli assistenti AI: aiutiamo la tua attività a farsi trovare online, sia su Google che su ChatGPT."
 icon: "search"
 order: 2

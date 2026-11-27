@@ -1,5 +1,6 @@
 ---
 title: "Siti internet per aziende e artigiani a Santa Croce sull'Arno"
+seoTitle: "Siti internet a Santa Croce sull'Arno"
 description: "Realizziamo siti internet per conciarie, aziende della pelle e attività di Santa Croce sull'Arno, a due passi da Fucecchio."
 city: "Santa Croce sull'Arno"
 pageType: "city"

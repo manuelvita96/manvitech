@@ -1,5 +1,6 @@
 ---
 title: "Siti internet"
+seoTitle: "Realizzazione siti internet su misura"
 description: "Siti internet veloci, responsive e su misura, costruiti con tecnologie moderne per ogni dispositivo e obiettivo di business."
 icon: "globe"
 order: 1

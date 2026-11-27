@@ -17,6 +17,10 @@ export default defineConfig({
   },
 
   build: {
+    // 'file' genera /servizi/seo.html invece di /servizi/seo/index.html:
+    // così Netlify serve /servizi/seo direttamente, senza il redirect 301
+    // verso /servizi/seo/ (che contraddiceva canonical e sitemap).
+    format: 'file',
     inlineStylesheets: 'auto'
   },
 

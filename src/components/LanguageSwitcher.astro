@@ -1,4 +1,5 @@
 ---
+import { cleanPath } from '../lib/path';
 const languages = [
   { code: 'it', label: 'Italiano', href: '/' },
   { code: 'en', label: 'English', href: '/en' },
@@ -8,7 +9,7 @@ const languages = [
   { code: 'zh', label: '中文', href: '/zh' },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = cleanPath(Astro.url.pathname);
 const current =
   languages.find((l) => l.href !== '/' && currentPath.startsWith(l.href)) ?? languages[0];
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Web agency a Empoli: siti internet, SEO e social media"
+seoTitle: "Web agency a Empoli: siti internet e SEO"
 description: "Realizziamo siti internet moderni e strategie SEO per attività, professionisti e aziende di Empoli."
 city: "Empoli"
 pageType: "city"

@@ -1,5 +1,6 @@
 ---
 title: "Graphic design"
+seoTitle: "Graphic design: logo e identità visiva"
 description: "Identità visiva coerente: logo, materiali e contenuti pensati per rappresentare al meglio il carattere della tua attività."
 icon: "palette"
 order: 4

@@ -1,5 +1,6 @@
 ---
 title: "Cos'è la SEO locale e perché conta più di quanto pensi"
+seoTitle: "Cos'è la SEO locale e perché conta"
 description: "Se la tua attività serve una zona specifica, la SEO locale può portarti più clienti di qualsiasi altra strategia di marketing. Ecco come funziona."
 pubDate: 2026-06-30
 category: "SEO"

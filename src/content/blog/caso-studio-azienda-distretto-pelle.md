@@ -1,5 +1,6 @@
 ---
 title: "Come siamo passati da 3 a 40 richieste al mese per un'azienda del distretto della pelle"
+seoTitle: "Caso studio: da 3 a 40 richieste al mese"
 description: "Un caso studio anonimizzato su come un sito B2B mal strutturato può nascondere anche i punti di forza migliori di un'azienda."
 pubDate: 2026-07-10
 category: "Casi studio"

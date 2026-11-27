@@ -1,5 +1,6 @@
 ---
 title: "Social media"
+seoTitle: "Gestione social media per attività"
 description: "Gestione strategica dei tuoi canali social per costruire una community attiva e aumentare la visibilità della tua attività."
 icon: "share"
 order: 3

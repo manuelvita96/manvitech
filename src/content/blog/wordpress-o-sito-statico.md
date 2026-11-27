@@ -1,5 +1,6 @@
 ---
 title: "WordPress o sito statico? Cosa cambia per la tua attività"
+seoTitle: "WordPress o sito statico? Cosa cambia"
 description: "Le differenze pratiche tra un sito WordPress e un sito statico moderno, spiegate senza tecnicismi: velocità, sicurezza, costi di gestione."
 pubDate: 2026-05-28
 category: "Tecnologia"

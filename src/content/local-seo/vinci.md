@@ -1,5 +1,6 @@
 ---
 title: "Siti internet a Vinci per attività locali e turistiche"
+seoTitle: "Siti internet e SEO a Vinci"
 description: "Realizziamo siti internet per attività di Vinci, paese natale di Leonardo, con un occhio di riguardo per chi lavora nel turismo."
 city: "Vinci"
 pageType: "city"

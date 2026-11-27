@@ -1,5 +1,6 @@
 ---
 title: "Agenzia web a Pontedera: siti internet per aziende e attività"
+seoTitle: "Agenzia web a Pontedera: siti internet e SEO"
 description: "Siti internet, SEO e social per aziende, professionisti e attività commerciali di Pontedera, polo industriale della Valdera."
 city: "Pontedera"
 pageType: "city"

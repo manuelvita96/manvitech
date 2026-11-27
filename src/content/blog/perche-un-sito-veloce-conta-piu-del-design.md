@@ -1,5 +1,6 @@
 ---
 title: "Perché un sito veloce conta più del design (e come si misura)"
+seoTitle: "Perché un sito veloce conta più del design"
 description: "La velocità di caricamento è un fattore SEO diretto e influenza le conversioni. Ecco come la misuriamo e ottimizziamo per ogni progetto."
 pubDate: 2026-06-10
 category: "Tecnologia"

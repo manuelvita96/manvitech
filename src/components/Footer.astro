@@ -7,6 +7,11 @@ const quick = (await getCollection('pages'))
   .filter((p) => p.data.order >= 10)
   .sort((a, b) => a.data.order - b.data.order);
 
+// Comuni più vicini: linkati da ogni pagina perché le landing locali
+// non restino raggiungibili solo dalla mappa del sito.
+const zones = (await getCollection('local-seo', ({ data }) => !data.draft && data.pageType === 'city'))
+  .sort((a, b) => (a.data.distanceKm ?? 999) - (b.data.distanceKm ?? 999));
+
 const columns = [
   {
     title: 'Servizi',
@@ -22,6 +27,13 @@ const columns = [
   {
     title: 'Interventi rapidi',
     links: quick.map((p) => ({ label: shortLabel(p.id, p.data.title), href: `/servizi/${p.id}` })),
+  },
+  {
+    title: 'Dove operiamo',
+    links: [
+      ...zones.map((z) => ({ label: z.data.city, href: `/zone/${z.id}` })),
+      { label: 'Tutte le zone', href: '/zone' },
+    ],
   },
   {
     title: 'Azienda',
@@ -46,9 +58,9 @@ const columns = [
 
 <footer class="border-t border-ink-100 bg-ink-950 text-ink-300">
   <div class="container-page py-16">
-    <div class="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
+    <div class="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-7">
       <div class="col-span-2">
-        <img src="/images/logo.png" alt="Manvitech" class="h-8 w-auto" />
+        <img src="/images/logo.webp" alt="Manvitech" class="h-8 w-auto" width="253" height="72" loading="lazy" decoding="async" />
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-400">
           Siti internet, SEO e presenza social per chi vuole farsi notare online.
         </p>
@@ -65,10 +77,10 @@ const columns = [
       {columns.map((col) => (
         <div>
           <h3 class="font-display text-sm font-semibold text-white">{col.title}</h3>
-          <ul class="mt-4 space-y-2.5">
+          <ul class="mt-3 space-y-1">
             {col.links.map((link) => (
               <li>
-                <a href={link.href} class="text-sm text-ink-400 transition-colors hover:text-brand-400">
+                <a href={link.href} class="inline-block py-1.5 text-sm text-ink-400 transition-colors hover:text-brand-400">
                   {link.label}
                 </a>
               </li>
@@ -81,7 +93,7 @@ const columns = [
     <div class="mt-14 flex flex-col gap-3 border-t border-ink-800 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
       <p>Fatto con ❤️ a Fucecchio — &copy; {year} Manvitech</p>
       <div class="flex items-center gap-4">
-        <button type="button" id="footer-cookie-prefs" class="underline decoration-dotted hover:text-brand-400">
+        <button type="button" id="footer-cookie-prefs" class="py-2 underline decoration-dotted hover:text-brand-400">
           Preferenze cookie
         </button>
         <p>P.IVA 06983450484</p>

@@ -1,5 +1,6 @@
 ---
 title: "Backup del sito: dove, quando e come verificare che funzioni"
+seoTitle: "Backup del sito: come verificare che funzioni"
 description: "Un backup mai provato è solo una speranza. Dove salvarlo, ogni quanto farlo e come controllare che si possa davvero ripristinare."
 pubDate: 2026-11-25
 category: "Sicurezza"

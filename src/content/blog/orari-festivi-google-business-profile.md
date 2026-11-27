@@ -1,5 +1,6 @@
 ---
 title: "Orari festivi su Google: aggiorna la scheda prima di Natale"
+seoTitle: "Orari festivi su Google: aggiorna la scheda"
 description: "Prima delle feste controlla gli orari della tua scheda Google. Perché conta, cosa verificare e come evitare clienti davanti alla porta chiusa."
 pubDate: 2026-11-11
 category: "Google"

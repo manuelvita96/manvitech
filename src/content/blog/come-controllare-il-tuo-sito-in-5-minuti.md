@@ -1,5 +1,6 @@
 ---
 title: "Come controllare il tuo sito in 5 minuti (senza essere un tecnico)"
+seoTitle: "Come controllare il tuo sito in 5 minuti"
 description: "Cinque controlli semplici da fare da solo per capire se il tuo sito funziona davvero: telefono, Google, lucchetto, contatti e aggiornamenti."
 pubDate: 2026-11-04
 category: "Consulenza"

@@ -1,5 +1,6 @@
 ---
 title: "Agenzia web a San Miniato: siti internet, SEO e social"
+seoTitle: "Agenzia web a San Miniato: siti internet e SEO"
 description: "Siti internet e visibilità online per attività di San Miniato, città del tartufo bianco e del distretto della pelle, vicino Fucecchio."
 city: "San Miniato"
 pageType: "city"

@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.tsx';
 import Analytics from '../components/Analytics.astro';
 import BitFloatingCta from '../components/BitFloatingCta.astro';
+import { cleanPath } from '../lib/path';
 
 interface Props {
   title: string;
@@ -23,7 +24,7 @@ interface Props {
 const { bodyClass, lang = 'it', ...seoProps } = Astro.props;
 // La bolla "chiedi a Bit" ha senso solo sulle pagine italiane con il gioco
 // consiglio disponibile, e non sulla pagina del gioco stessa (sarebbe ridondante).
-const showBitFab = lang === 'it' && Astro.url.pathname !== '/consiglio';
+const showBitFab = lang === 'it' && cleanPath(Astro.url.pathname) !== '/consiglio';
 ---
 
 <!doctype html>
@@ -32,9 +33,11 @@ const showBitFab = lang === 'it' && Astro.url.pathname !== '/consiglio';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ed7d31" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Seo {...seoProps} />
+    <Seo {...seoProps} lang={lang} />
     <slot name="head" />
     <Analytics />
   </head>

@@ -1,5 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { cleanPath } from '../lib/path';
 import { getCollection } from 'astro:content';
 import { shortLabel, EMERGENCY_TEL, EMERGENCY_TEL_LABEL } from '../data/serviceLabels';
 
@@ -13,13 +14,13 @@ const navItems = [
   { label: 'Chi siamo', href: '/chi-siamo' },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = cleanPath(Astro.url.pathname);
 ---
 
 <header class="sticky top-0 z-50 border-b border-ink-100/80 bg-white/80 backdrop-blur-lg">
   <div class="container-page flex h-18 items-center justify-between py-3.5">
     <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Manvitech, torna alla home">
-      <img src="/images/logo.png" alt="Manvitech" class="h-8 w-auto sm:h-9" width="140" height="40" />
+      <img src="/images/logo.webp" alt="Manvitech" class="h-8 w-auto sm:h-9" width="253" height="72" fetchpriority="high" />
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigazione principale">

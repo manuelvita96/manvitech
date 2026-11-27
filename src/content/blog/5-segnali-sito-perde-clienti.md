@@ -1,5 +1,6 @@
 ---
 title: "5 segnali che il tuo sito ti sta facendo perdere clienti"
+seoTitle: "5 segnali che il tuo sito ti fa perdere clienti"
 description: "Come capire se il tuo sito internet sta lavorando contro di te invece che per te, e cosa fare per verificarlo davvero."
 pubDate: 2026-06-18
 category: "SEO"

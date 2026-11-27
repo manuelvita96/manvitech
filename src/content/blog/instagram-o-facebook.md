@@ -1,5 +1,6 @@
 ---
 title: "Instagram o Facebook? Dove conviene davvero investire tempo"
+seoTitle: "Instagram o Facebook? Dove conviene investire"
 description: "Non serve essere ovunque: ecco come capire quale social conviene davvero alla tua attività, in base al pubblico che vuoi raggiungere."
 pubDate: 2026-07-14
 category: "Social"

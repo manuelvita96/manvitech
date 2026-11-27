@@ -1,5 +1,6 @@
 ---
 title: "Siti internet a Cerreto Guidi per attività e professionisti"
+seoTitle: "Siti internet e SEO a Cerreto Guidi"
 description: "Realizziamo siti internet su misura per attività di Cerreto Guidi, comune noto per la Villa Medicea, a pochi minuti da Fucecchio."
 city: "Cerreto Guidi"
 pageType: "city"

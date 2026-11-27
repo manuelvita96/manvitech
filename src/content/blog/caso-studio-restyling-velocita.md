@@ -1,5 +1,6 @@
 ---
 title: "Il restyling che ha dimezzato (anzi, quasi azzerato) il tempo di caricamento di un sito esistente"
+seoTitle: "Caso studio: restyling e sito quasi istantaneo"
 description: "Un caso studio anonimizzato su come piccoli interventi tecnici possono avere un impatto enorme sulla velocità e sull'esperienza utente."
 pubDate: 2026-07-17
 category: "Casi studio"
