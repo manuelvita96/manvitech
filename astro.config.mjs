@@ -21,7 +21,9 @@ export default defineConfig({
     // così Netlify serve /servizi/seo direttamente, senza il redirect 301
     // verso /servizi/seo/ (che contraddiceva canonical e sitemap).
     format: 'file',
-    inlineStylesheets: 'auto'
+    // 'always': il CSS è scritto dentro ogni pagina invece che in un file a parte,
+    // così il browser non deve aspettare un'altra richiesta prima di disegnare la pagina.
+    inlineStylesheets: 'always'
   },
 
   compressHTML: true

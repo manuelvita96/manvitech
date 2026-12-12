@@ -132,7 +132,7 @@ export default function SiteCheckup() {
             <div className="mt-5 border-t border-ink-100 pt-4">
               <LoadingLines />
             </div>
-            <p className="mt-3 text-center text-xs text-ink-400">Di solito ci vogliono 20-40 secondi: Google apre davvero il sito, come farebbe un visitatore.</p>
+            <p className="mt-3 text-center text-xs text-ink-500">Di solito ci vogliono 20-40 secondi: Google apre davvero il sito, come farebbe un visitatore.</p>
           </div>
         )}
 
@@ -215,7 +215,7 @@ function Results({ url, mobile, desktop, scan }: { url: string; mobile: Part<Psi
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center">
           <ScoreRing score={overall} size={150} stroke={12} />
           <div className="flex-1 text-center md:text-left">
-            <p className="text-sm font-semibold uppercase tracking-wide text-ink-400">Il voto di {host}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-ink-500">Il voto di {host}</p>
             <p className="mt-2 font-display text-3xl font-bold text-ink-900 sm:text-4xl">
               Il tuo sito è {animal.name} <span aria-hidden="true">{animal.emoji}</span>
             </p>
@@ -257,7 +257,7 @@ function Results({ url, mobile, desktop, scan }: { url: string; mobile: Part<Psi
                   <div className="tool-phone">
                     <img src={m.screenshot} alt={`Il sito ${host} visto da smartphone`} className="block w-full" />
                   </div>
-                  <figcaption className="mt-2 text-xs text-ink-400">Smartphone</figcaption>
+                  <figcaption className="mt-2 text-xs text-ink-500">Smartphone</figcaption>
                 </figure>
               )}
               {d?.screenshot && (
@@ -265,7 +265,7 @@ function Results({ url, mobile, desktop, scan }: { url: string; mobile: Part<Psi
                   <div className="tool-laptop">
                     <img src={d.screenshot} alt={`Il sito ${host} visto da computer`} className="block w-full" />
                   </div>
-                  <figcaption className="mt-2 text-xs text-ink-400">Computer</figcaption>
+                  <figcaption className="mt-2 text-xs text-ink-500">Computer</figcaption>
                 </figure>
               )}
             </div>
@@ -314,7 +314,7 @@ function Results({ url, mobile, desktop, scan }: { url: string; mobile: Part<Psi
                 </>
               )}
               {s.links.totalFound > s.links.checked && (
-                <p className="mt-3 text-xs text-ink-400">Abbiamo controllato un campione di {s.links.checked} link su {s.links.totalFound} presenti in home.</p>
+                <p className="mt-3 text-xs text-ink-500">Abbiamo controllato un campione di {s.links.checked} link su {s.links.totalFound} presenti in home.</p>
               )}
             </Card>
             <Card title="Google e smartphone" icon="🔍">
@@ -368,7 +368,7 @@ function Grade({ label, score }: { label: string; score?: number }) {
   if (score === undefined) {
     return (
       <div className="flex flex-col items-center gap-2 opacity-50">
-        <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full border-8 border-ink-100 text-ink-400">—</div>
+        <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full border-8 border-ink-100 text-ink-500">—</div>
         <span className="text-center text-xs font-semibold uppercase tracking-wide text-ink-500">{label}</span>
       </div>
     );
@@ -386,7 +386,7 @@ function Grade({ label, score }: { label: string; score?: number }) {
 function Metric({ label, value, hint, score }: { label: string; value: string; hint?: string; score?: number }) {
   return (
     <div className="rounded-2xl bg-ink-50 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{label}</p>
       <p className="mt-1 font-display text-2xl font-bold" style={{ color: score !== undefined ? scoreColor(score) : undefined }}>
         {value}
       </p>
@@ -423,34 +423,34 @@ function SocialPreview({ scan, checks }: { scan: ScanResult; checks: ReturnType<
       <div className="grid gap-6 lg:grid-cols-3">
         {/* WhatsApp */}
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-400">WhatsApp</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">WhatsApp</p>
           <div className="rounded-2xl p-4" style={{ background: '#efe7de' }}>
             <div className="ml-auto max-w-[95%] rounded-xl rounded-tr-none p-1.5 shadow-sm" style={{ background: '#d9fdd3' }}>
               <div className="overflow-hidden rounded-lg" style={{ background: '#d1f4cc' }}>
                 {image ? (
                   <img src={image} alt="" className="aspect-[1.91/1] w-full object-cover" onError={() => setImgOk(false)} loading="lazy" />
                 ) : (
-                  <div className="flex aspect-[1.91/1] w-full items-center justify-center text-xs text-ink-400">nessuna immagine 😕</div>
+                  <div className="flex aspect-[1.91/1] w-full items-center justify-center text-xs text-ink-500">nessuna immagine 😕</div>
                 )}
                 <div className="px-2.5 py-2">
                   <p className="line-clamp-2 text-[13px] font-semibold text-ink-900">{title}</p>
                   {desc && <p className="mt-0.5 line-clamp-2 text-xs text-ink-600">{desc}</p>}
-                  <p className="mt-1 text-[11px] text-ink-400">{host}</p>
+                  <p className="mt-1 text-[11px] text-ink-500">{host}</p>
                 </div>
               </div>
               <p className="px-1 pt-1.5 text-[13px] text-sky-700 underline">{truncate(scan.finalUrl, 40)}</p>
-              <p className="pr-1 text-right text-[10px] text-ink-400">12:34 ✓✓</p>
+              <p className="pr-1 text-right text-[10px] text-ink-500">12:34 ✓✓</p>
             </div>
           </div>
         </div>
         {/* Facebook */}
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-400">Facebook</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">Facebook</p>
           <div className="overflow-hidden rounded-xl border border-ink-200 bg-white">
             {image ? (
               <img src={image} alt="" className="aspect-[1.91/1] w-full object-cover" loading="lazy" onError={() => setImgOk(false)} />
             ) : (
-              <div className="flex aspect-[1.91/1] w-full items-center justify-center bg-ink-50 text-xs text-ink-400">nessuna immagine 😕</div>
+              <div className="flex aspect-[1.91/1] w-full items-center justify-center bg-ink-50 text-xs text-ink-500">nessuna immagine 😕</div>
             )}
             <div className="border-t border-ink-100 bg-[#f0f2f5] px-3 py-2.5">
               <p className="text-[11px] uppercase text-ink-500">{host}</p>
@@ -461,7 +461,7 @@ function SocialPreview({ scan, checks }: { scan: ScanResult; checks: ReturnType<
         </div>
         {/* Google */}
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-400">Google</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">Google</p>
           <div className="rounded-xl border border-ink-100 bg-white p-4">
             <div className="flex items-center gap-2.5">
               <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border border-ink-100 bg-ink-50">
@@ -479,7 +479,7 @@ function SocialPreview({ scan, checks }: { scan: ScanResult; checks: ReturnType<
               {truncate(m.title ?? host, 60)}
             </p>
             <p className="mt-1 text-sm text-ink-600">
-              {m.description ? truncate(m.description, 158) : <span className="italic text-ink-400">Nessuna descrizione: Google ne inventa una prendendo un pezzo di testo a caso dalla pagina.</span>}
+              {m.description ? truncate(m.description, 158) : <span className="italic text-ink-500">Nessuna descrizione: Google ne inventa una prendendo un pezzo di testo a caso dalla pagina.</span>}
             </p>
           </div>
         </div>
@@ -498,11 +498,11 @@ function AgeCard({ age }: { age: ScanResult['age'] }) {
   return (
     <Card title="Quanti anni ha il tuo sito?" icon="🎂">
       <p className="font-display text-3xl font-bold text-ink-900">{a.title}</p>
-      {age.estimatedYear && <p className="text-sm text-ink-400">Tecnologie tipiche del {age.estimatedYear} circa</p>}
+      {age.estimatedYear && <p className="text-sm text-ink-500">Tecnologie tipiche del {age.estimatedYear} circa</p>}
       <p className="mt-3 text-ink-600">{a.line}</p>
       {age.clues.length > 0 && (
         <>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-400">Gli indizi che abbiamo trovato</p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-500">Gli indizi che abbiamo trovato</p>
           <ul className="mt-2 space-y-1.5">
             {age.clues.map((c) => (
               <li key={c.text} className="flex items-start gap-2 text-sm text-ink-700">
@@ -527,12 +527,12 @@ function Co2Card({ bytes }: { bytes: number }) {
       <p className="font-display text-3xl font-bold" style={{ color: l.color }}>
         {g.toLocaleString('it-IT', { maximumFractionDigits: 2 })} g di CO₂
       </p>
-      <p className="text-sm text-ink-400">per ogni visita alla home · {l.label}</p>
+      <p className="text-sm text-ink-500">per ogni visita alla home · {l.label}</p>
       <p className="mt-4 text-ink-600">
         Con 1.000 visite al mese sono circa <strong>{yearlyKg.toLocaleString('it-IT', { maximumFractionDigits: 1 })} kg</strong> di CO₂ all’anno: come percorrere{' '}
         <strong>{Math.round(carKm).toLocaleString('it-IT')} km</strong> in auto 🚗. {g >= 0.8 && 'Un sito più leggero inquina meno ed è anche più veloce.'}
       </p>
-      <p className="mt-4 text-xs text-ink-400">Stima basata sul peso della pagina ({formatBytes(bytes)}) con il modello Sustainable Web Design.</p>
+      <p className="mt-4 text-xs text-ink-500">Stima basata sul peso della pagina ({formatBytes(bytes)}) con il modello Sustainable Web Design.</p>
     </Card>
   );
 }

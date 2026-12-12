@@ -11,7 +11,7 @@
   --color-brand-300: #ffa35e;
   --color-brand-400: #f68a3c;
   --color-brand-500: #ed7d31; /* colore esatto del logo */
-  --color-brand-600: #d4631c;
+  --color-brand-600: #b55019; /* scurito (era #d4631c) per un contrasto ≥4,5:1 anche sugli sfondi chiari colorati */
   --color-brand-700: #b04c16;
   --color-brand-800: #8c3d18;
   --color-brand-900: #723318;
@@ -20,7 +20,7 @@
   --color-ink-100: #ececec;
   --color-ink-200: #d8d8d8;
   --color-ink-300: #b8b8b8;
-  --color-ink-400: #7b7b7b; /* grigio esatto del logo */
+  --color-ink-400: #737373; /* quasi il grigio del logo (#7b7b7b), scurito per un contrasto 4,5:1 sul bianco */
   --color-ink-500: #636363;
   --color-ink-600: #4c4c4c;
   --color-ink-700: #3a3a3a;

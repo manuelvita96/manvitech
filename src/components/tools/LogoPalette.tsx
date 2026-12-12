@@ -283,7 +283,7 @@ export default function LogoPalette() {
           {logo ? 'Prova un altro logo' : 'Scegli il file'}
         </button>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleFile(e.target.files?.[0])} />
-        <p className="text-xs text-ink-400">🔒 Il logo resta sul tuo dispositivo: non viene caricato da nessuna parte.</p>
+        <p className="text-xs text-ink-500">🔒 Il logo resta sul tuo dispositivo: non viene caricato da nessuna parte.</p>
       </div>
       {error && <p className="mt-3 text-center text-sm text-red-600">{error}</p>}
 
@@ -309,19 +309,19 @@ export default function LogoPalette() {
                     <div className="bg-white p-3">
                       <p className="font-display text-sm font-bold text-ink-900">{r.name}</p>
                       <p className="font-mono text-sm text-ink-600">{hex.toUpperCase()}</p>
-                      <p className="mt-1 text-xs text-ink-400">{r.hint}</p>
+                      <p className="mt-1 text-xs text-ink-500">{r.hint}</p>
                     </div>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-400">Colori trovati nel logo</p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-500">Colori trovati nel logo</p>
             <div className="mt-2 flex h-6 overflow-hidden rounded-full">
               {palette.raw.map((c) => (
                 <div key={toHex(c.color)} style={{ background: toHex(c.color), flex: c.share }} title={`${toHex(c.color)} · ${Math.round(c.share * 100)}%`} />
               ))}
             </div>
-            <p className="mt-3 text-xs text-ink-400">Il numero sotto “Aa” indica quanto è leggibile il testo su quel colore: da 4,5:1 in su va bene per i testi.</p>
+            <p className="mt-3 text-xs text-ink-500">Il numero sotto “Aa” indica quanto è leggibile il testo su quel colore: da 4,5:1 in su va bene per i testi.</p>
           </Card>
 
           <Card title="I caratteri giusti" icon="🔤">

@@ -19,6 +19,18 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # HSTS: dopo la prima visita il browser userà sempre https:// per un anno.
+    # Niente "includeSubDomains"/"preload": aggiungili solo se TUTTI i
+    # sottodomini di manvitech.it hanno un certificato valido.
+    Strict-Transport-Security = "max-age=31536000"
+    # Content Security Policy: quali risorse il sito può caricare.
+    # Se aggiungi un servizio esterno (mappa, video, chat, analytics…)
+    # va aggiunto qui il suo dominio, altrimenti il browser lo blocca.
+    #  - script: il sito, script interni di Astro, Umami
+    #  - connect: le chiamate fatte dal browser (PageSpeed, Umami, /api/scan)
+    #  - img: immagini anche esterne (anteprime social nel check-up)
+    #  - style/font: Google Fonts (palette e pagina /consiglio)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: http:; connect-src 'self' https://www.googleapis.com https://cloud.umami.is https://api-gateway.umami.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 [[plugins]]
   package = "@netlify/plugin-lighthouse"

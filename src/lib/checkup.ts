@@ -68,8 +68,19 @@ export async function runPageSpeed(url: string, strategy: Strategy, categories: 
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 429) throw new ToolError('In questo momento ci sono troppe analisi in corso. Riprova tra un minuto.');
     const msg: string = data?.error?.message ?? '';
+    // Il messaggio originale di Google resta nella console, utile per capire i problemi della chiave
+    console.warn('[PageSpeed]', res.status, PSI_KEY ? 'con chiave' : 'SENZA chiave', msg);
+    if (res.status === 429) {
+      throw new ToolError(
+        PSI_KEY
+          ? 'In questo momento ci sono troppe analisi in corso. Riprova tra un minuto.'
+          : 'Il servizio di analisi è molto richiesto in questo momento. Riprova tra un minuto.',
+      );
+    }
+    if (/API key not valid|API_KEY_INVALID|referer|referrer|has not been used|is disabled|SERVICE_DISABLED|PERMISSION_DENIED/i.test(msg)) {
+      throw new ToolError('Il servizio di analisi non è configurato correttamente. Riprova più tardi o scrivici.');
+    }
     if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS_FAILURE|NO_FCP/i.test(msg)) {
       throw new ToolError('Google non riesce ad aprire questo sito: potrebbe essere offline, molto lento o bloccare i controlli automatici.');
     }

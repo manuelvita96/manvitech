@@ -118,14 +118,14 @@ export default function SpeedRace() {
     <div>
       <form onSubmit={onSubmit} className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto_1fr]">
         <div>
-          <label htmlFor="race-a" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-400">
+          <label htmlFor="race-a" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500">
             Il tuo sito
           </label>
           <input id="race-a" value={a} onChange={(e) => setA(e.target.value)} placeholder="www.ilmiosito.it" inputMode="url" className="tool-input w-full" />
         </div>
-        <span className="self-end pb-3.5 text-center font-display text-xl font-bold text-ink-300">VS</span>
+        <span className="self-end pb-3.5 text-center font-display text-xl font-bold text-ink-500">VS</span>
         <div>
-          <label htmlFor="race-b" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-400">
+          <label htmlFor="race-b" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500">
             Il concorrente
           </label>
           <input id="race-b" value={b} onChange={(e) => setB(e.target.value)} placeholder="www.concorrente.it" inputMode="url" className="tool-input w-full" />
@@ -140,7 +140,7 @@ export default function SpeedRace() {
         <div className="mt-10">
           <Card>
             <div className="mb-4 flex items-center justify-between">
-              <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink-400">Gara su smartphone · rete 4G</p>
+              <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink-500">Gara su smartphone · rete 4G</p>
               <p className="font-mono text-lg font-bold text-ink-900" aria-live="off">
                 {phase === 'measuring' ? '0,0 s' : formatSec(clock)}
               </p>
@@ -163,7 +163,7 @@ export default function SpeedRace() {
             {phase === 'measuring' && (
               <div className="mt-6">
                 <LoadingLines lines={RACE_LINES} />
-                <p className="mt-2 text-center text-xs text-ink-400">Google apre davvero i due siti: servono 20-40 secondi.</p>
+                <p className="mt-2 text-center text-xs text-ink-500">Google apre davvero i due siti: servono 20-40 secondi.</p>
               </div>
             )}
           </Card>
@@ -201,7 +201,7 @@ export default function SpeedRace() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-ink-400">Tempo = quando il contenuto principale della home diventa visibile (LCP), misurato da Google PageSpeed.</p>
+                <p className="mt-3 text-xs text-ink-500">Tempo = quando il contenuto principale della home diventa visibile (LCP), misurato da Google PageSpeed.</p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <ShareButton
                     text={`Gara di velocità: ${prettyHost(racers[winnerIdx].url)} batte ${prettyHost(racers[loserIdx].url)}! 🏁 Sfida anche tu un concorrente:`}
