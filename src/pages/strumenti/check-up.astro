@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteCheckup from '../../components/tools/SiteCheckup.tsx';
+import ToolsForm from '../../components/tools/ToolsForm.astro';
+import ToolsNav from '../../components/tools/ToolsNav.astro';
+---
+
+<Layout
+  title="Check-up gratuito del sito: velocità, sicurezza, Google e social"
+  description="Inserisci l’indirizzo e ricevi in un minuto la pagella del tuo sito: velocità su smartphone, sicurezza e SSL, anteprima su WhatsApp e Google, link rotti, età del sito e CO₂."
+>
+  <link slot="head" rel="preconnect" href="https://www.googleapis.com" crossorigin />
+  <Breadcrumbs items={[{ label: 'Strumenti gratuiti', href: '/strumenti' }, { label: 'Check-up del sito', href: '/strumenti/check-up' }]} />
+  <section class="container-page py-14 sm:py-20">
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <span class="badge">🩺 Check-up gratuito</span>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-5xl">
+        Quanto è in salute il <span class="text-gradient">tuo sito</span>?
+      </h1>
+      <p class="mt-4 text-lg text-ink-500">
+        Scrivi l’indirizzo: in meno di un minuto ricevi la pagella, scopri che animale è il tuo sito e quanti anni dimostra.
+      </p>
+    </div>
+    <SiteCheckup client:load />
+    <p class="mx-auto mt-10 max-w-2xl text-center text-xs text-ink-400">
+      Per misurare la velocità l’indirizzo del sito viene inviato a Google PageSpeed Insights. Analizziamo solo pagine pubbliche
+      e non salviamo i risultati, a meno che tu non ci chieda di ricontattarti.
+    </p>
+  </section>
+  <ToolsNav />
+  <ToolsForm />
+</Layout>

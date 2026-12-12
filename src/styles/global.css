@@ -100,6 +100,24 @@
            text-xs font-semibold uppercase tracking-wide text-ink-500 backdrop-blur;
   }
 
+  /* Strumenti gratuiti (/strumenti) */
+  .tool-input {
+    @apply rounded-2xl border border-ink-200 bg-white px-5 py-3.5 text-ink-900 outline-none transition
+           focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+  }
+  .tool-spinner {
+    @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-brand-200 border-t-brand-500;
+  }
+  .tool-fade-in {
+    animation: tool-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tool-phone {
+    @apply w-36 overflow-hidden rounded-[1.6rem] border-[6px] border-ink-900 bg-ink-900 shadow-xl sm:w-44;
+  }
+  .tool-laptop {
+    @apply w-72 overflow-hidden rounded-t-xl border-[6px] border-b-[14px] border-ink-800 bg-ink-800 shadow-xl lg:w-96;
+  }
+
   .prose-article {
     @apply prose prose-neutral max-w-none prose-headings:font-display prose-headings:tracking-tight
            prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline
@@ -137,11 +155,39 @@
     transform: scale(1);
   }
 
+  @keyframes tool-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .tool-fade-in {
+      animation: none;
+    }
     [data-reveal] {
       opacity: 1;
       transform: none;
       transition: none;
     }
   }
+}
+
+/* Gara di velocità */
+.race-finish {
+  background-image: conic-gradient(#fff 25%, #171717 0 50%, #fff 0 75%, #171717 0);
+  background-size: 8px 8px;
+  opacity: 0.85;
+}
+.race-rev {
+  animation: race-rev 0.12s linear infinite alternate;
+}
+@keyframes race-rev {
+  from { transform: translate(0, 0); }
+  to { transform: translate(1px, -1px); }
 }

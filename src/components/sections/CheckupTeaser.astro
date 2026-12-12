@@ -1,0 +1,42 @@
+---
+// Box in homepage che porta al check-up gratuito (/strumenti/check-up).
+// È un normale form GET: funziona anche senza JavaScript.
+---
+
+<section class="container-page py-10" aria-labelledby="checkup-teaser-title">
+  <div
+    class="relative overflow-hidden rounded-[2.5rem] px-6 py-12 text-center sm:px-14"
+    style="background: linear-gradient(135deg, var(--color-ink-900), var(--color-ink-950));"
+    data-reveal="scale"
+  >
+    <div
+      aria-hidden="true"
+      class="blob pointer-events-none absolute -left-24 -bottom-24 h-80 w-80 opacity-25 blur-3xl"
+      style="background: linear-gradient(135deg, var(--color-brand-400), var(--color-accent-500));"
+    ></div>
+    <span class="relative inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-200">
+      🩺 Check-up gratuito
+    </span>
+    <h2 id="checkup-teaser-title" class="relative mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+      Il tuo sito è un ghepardo 🐆 o un bradipo 🦥?
+    </h2>
+    <p class="relative mx-auto mt-3 max-w-xl text-ink-300">
+      Scrivi l’indirizzo: in un minuto ricevi la pagella su velocità, sicurezza, Google e social. Gratis, senza registrazione.
+    </p>
+    <form action="/strumenti/check-up" method="get" class="relative mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+      <label for="teaser-url" class="sr-only">Indirizzo del tuo sito</label>
+      <input
+        id="teaser-url"
+        name="url"
+        required
+        inputmode="url"
+        placeholder="www.ilmiosito.it"
+        class="flex-1 rounded-full border border-white/15 bg-white/10 px-6 py-3.5 text-white placeholder:text-ink-400 outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-500/20"
+      />
+      <button type="submit" class="btn-primary shrink-0" data-umami-event="teaser-checkup">Controlla il mio sito</button>
+    </form>
+    <p class="relative mt-5 text-sm text-ink-400">
+      Oppure <a href="/strumenti/gara" class="font-medium text-brand-300 hover:underline">sfida un concorrente in una gara di velocità</a> 🏁
+    </p>
+  </div>
+</section>

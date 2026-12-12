@@ -1,0 +1,18 @@
+---
+// Form statico "ombra", nascosto: serve solo a far rilevare a Netlify, in fase
+// di build, i campi del form React degli strumenti gratuiti (stesso meccanismo
+// usato in /contatti). Deve avere lo stesso name e gli stessi campi.
+import { LEAD_FORM_NAME } from './ui';
+---
+
+<form name={LEAD_FORM_NAME} data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value={LEAD_FORM_NAME} />
+  <input name="bot-field" />
+  <input name="name" />
+  <input name="email" />
+  <input name="phone" />
+  <input name="url" />
+  <input name="source" />
+  <textarea name="summary"></textarea>
+  <input name="privacyConsent" />
+</form>

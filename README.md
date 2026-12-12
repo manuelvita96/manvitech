@@ -111,3 +111,13 @@ Il `netlify.toml` include `@netlify/plugin-lighthouse` per monitorare le perform
 - Aggiungere altri articoli al blog
 - Sostituire i riquadri con gradiente segnaposto con foto/screenshot reali dei progetti
 - Valutare Decap CMS in futuro per un editor visuale dei Markdown (stesso login GitHub, nessun account nuovo)
+
+## Strumenti gratuiti (/strumenti)
+
+Tre strumenti per i potenziali clienti: **check-up del sito** (`/strumenti/check-up`), **gara di velocità** (`/strumenti/gara`) e **palette dal logo** (`/strumenti/palette`).
+
+- Velocità, punteggi e screenshot arrivano da **Google PageSpeed Insights**, chiamato dal browser del visitatore: non consuma crediti Netlify. Per una quota alta (25.000 analisi/giorno) crea una chiave API gratuita su Google Cloud (API "PageSpeed Insights"), limitala ai referrer `manvitech.it/*` e `*.manvitech.it/*`, e mettila in Netlify → Environment variables come `PUBLIC_PAGESPEED_KEY` (scope "Builds"). Senza chiave funziona lo stesso, ma con una quota condivisa molto bassa.
+- Anteprima social, SSL, header di sicurezza, link rotti ed "età" del sito arrivano dalla funzione `netlify/functions/scan.mts` (`/api/scan`): risposte in cache sulla CDN per 6 ore per lo stesso URL e limite di 12 richieste al minuto per IP.
+- La palette dal logo lavora solo nel browser.
+- I contatti arrivano nel form Netlify **strumenti-gratuiti** (campo `source` = check-up / gara / palette). Il regalo del "gratta e scopri" si cambia in `src/data/strumenti.ts`.
+- Piano gratuito Netlify: ogni deploy in produzione costa 15 crediti su 300 al mese. Meglio raggruppare le modifiche in pochi push (i deploy preview dei branch sono gratuiti).
