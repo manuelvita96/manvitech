@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCollection, render } from 'astro:content';
+import { pubPage } from '../../lib/schedule';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -23,7 +24,7 @@ const ogImage = post.data.coverImage?.src ?? `/images/og/blog/${post.id}.jpg`;
 // L'autore è una persona: rafforza i segnali di esperienza (E-E-A-T)
 const author =
   post.data.author === 'Manvitech'
-    ? { '@type': 'Person', name: 'Manuel Vita', url: 'https://manvitech.it/chi-siamo', worksFor: { '@id': 'https://manvitech.it/#organization' } }
+    ? { '@type': 'Person', name: 'Manuel Vita', url: 'https://manvitech.it/chi-siamo', image: 'https://manvitech.it/images/manuel-vita.jpg', worksFor: { '@id': 'https://manvitech.it/#organization' } }
     : { '@type': 'Person', name: post.data.author };
 
 const jsonLd = {
@@ -50,6 +51,7 @@ const jsonLd = {
   modifiedTime={(post.data.updatedDate ?? post.data.pubDate).toISOString()}
   jsonLd={jsonLd}
 >
+  <Fragment set:html={pubPage(post.data.pubDate)} />
   <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: post.data.title, href: `/blog/${post.id}` }]} />
   <article class="container-page py-10 sm:py-14">
     <div class="mx-auto max-w-2xl">
@@ -74,6 +76,16 @@ const jsonLd = {
             <span class="rounded-full bg-ink-50 px-3 py-1 text-xs font-medium text-ink-500">#{tag}</span>
           ))}
         </div>
+      )}
+
+      {post.data.author === 'Manvitech' && (
+        <a href="/chi-siamo" class="group mt-10 flex items-center gap-4 rounded-2xl bg-ink-50/70 p-5">
+          <img src="/images/manuel-vita-160.webp" width="160" height="200" alt="" loading="lazy" decoding="async" class="h-16 w-16 shrink-0 rounded-full object-cover object-top" />
+          <span>
+            <span class="block text-sm font-semibold text-ink-900">Scritto da Manuel Vita</span>
+            <span class="block text-sm text-ink-500">Aiuto le piccole e medie attività della zona di Fucecchio con siti, SEO e piattaforme web. <span class="font-semibold text-brand-600 group-hover:underline">Chi sono →</span></span>
+          </span>
+        </a>
       )}
 
       <div class="mt-8 rounded-2xl border border-ink-100 p-5">

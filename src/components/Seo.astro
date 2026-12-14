@@ -59,9 +59,10 @@ const organizationSchema = {
   logo: new URL('/images/logo.png', Astro.site).toString(),
   image: new URL('/images/og-default.jpg', Astro.site).toString(),
   description:
-    'Realizzazione siti internet, SEO, gestione social e consulenza su siti esistenti (sicurezza, velocità, hosting) per piccole attività e professionisti in tutta Italia.',
+    'Realizzazione siti internet, SEO, gestione social, piattaforme web su misura per aziende e consulenza su siti esistenti (sicurezza, velocità, hosting) per piccole attività e professionisti in tutta Italia.',
+  founder: { '@id': 'https://manvitech.it/chi-siamo#manuel', '@type': 'Person', name: 'Manuel Vita' },
   areaServed: { '@type': 'Country', name: 'Italia' },
-  knowsAbout: ['WordPress', 'Sicurezza dei siti web', 'Ottimizzazione della velocità', 'SEO', 'Hosting', 'Google Business Profile'],
+  knowsAbout: ['WordPress', 'Sicurezza dei siti web', 'Ottimizzazione della velocità', 'SEO', 'SEO locale', 'Hosting', 'Google Business Profile', 'Piattaforme web su misura', 'Gestionali web per interventi e manutenzioni'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Servizi Manvitech',

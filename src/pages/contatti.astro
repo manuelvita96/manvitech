@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactWizard from '../components/form/ContactWizard.tsx';
-import ChatIllustration from '../components/illustrations/ChatIllustration.astro';
 ---
 
 <Layout
@@ -19,8 +18,12 @@ import ChatIllustration from '../components/illustrations/ChatIllustration.astro
       </p>
     </div>
 
-    <div class="mx-auto mt-8 max-w-xs sm:max-w-sm" data-parallax="0.05">
-      <ChatIllustration />
+    <div class="mx-auto mt-8 flex max-w-xl items-center justify-center gap-3">
+      <img src="/images/manuel-vita-160.webp" width="160" height="200" alt="" class="h-12 w-12 rounded-full border-2 border-white object-cover object-top" style="box-shadow: var(--shadow-card);" />
+      <p class="text-left text-sm text-ink-500">
+        <span class="block font-semibold text-ink-800">Ti risponde Manuel</span>
+        di persona, di solito in giornata
+      </p>
     </div>
 
     <div class="mx-auto mt-6 max-w-xl">

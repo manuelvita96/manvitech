@@ -1,0 +1,54 @@
+---
+// Risultati reali (casi studio anonimizzati del blog): la prova concreta che
+// mancava in home, dove finora c'era solo il sito dimostrativo.
+const cases = [
+  {
+    big: '3 → 40',
+    unit: 'richieste al mese',
+    title: 'Azienda B2B del distretto della pelle',
+    text: 'Stesso settore, stessi prodotti: abbiamo riorganizzato il sito mettendo davanti certificazioni, capacità produttiva e referenze. In quattro mesi i contatti qualificati sono passati da 3 a circa 40 al mese.',
+    href: '/blog/caso-studio-azienda-distretto-pelle',
+  },
+  {
+    big: '7s → 1s',
+    unit: 'tempo di caricamento',
+    title: 'Restyling di un sito esistente',
+    text: 'Niente rifacimento da zero: interventi tecnici mirati su un sito che su mobile ci metteva oltre 7 secondi. Ora si apre in meno di un secondo, e a parità di visite arrivano più richieste.',
+    href: '/blog/caso-studio-restyling-velocita',
+  },
+];
+---
+
+<section class="container-page py-16 sm:py-24" aria-labelledby="results-heading">
+  <div class="mx-auto max-w-2xl text-center" data-reveal>
+    <span class="badge">Risultati veri</span>
+    <h2 id="results-heading" class="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+      Cosa cambia, <span class="text-gradient">numeri alla mano</span>
+    </h2>
+    <p class="mt-4 text-ink-500">
+      Due lavori raccontati senza fare nomi: i clienti preferiscono restare anonimi, i risultati parlano da soli.
+    </p>
+  </div>
+
+  <div class="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+    {cases.map((c, i) => (
+      <a
+        href={c.href}
+        data-reveal
+        style={`transition-delay: ${i * 80}ms; box-shadow: var(--shadow-card);`}
+        class="group relative flex flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white p-8 transition-all duration-300 hover:-translate-y-1"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
+          style="background: linear-gradient(135deg, var(--color-brand-400), var(--color-accent-500));"
+        ></div>
+        <p class="relative font-display text-5xl font-bold tracking-tight text-gradient sm:text-6xl">{c.big}</p>
+        <p class="relative mt-1 text-sm font-semibold uppercase tracking-wide text-ink-400">{c.unit}</p>
+        <h3 class="relative mt-6 font-display text-xl font-semibold text-ink-900">{c.title}</h3>
+        <p class="relative mt-2 text-ink-500">{c.text}</p>
+        <span class="relative mt-6 text-sm font-semibold text-brand-600 group-hover:underline">Leggi il caso studio →</span>
+      </a>
+    ))}
+  </div>
+</section>

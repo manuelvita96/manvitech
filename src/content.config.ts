@@ -1,15 +1,21 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Anno corrente nei testi: scrivi {anno} in title, seoTitle o description
+// (es. "Quanto costa un sito internet nel {anno}") e al momento della build
+// diventa l'anno in corso. Si aggiorna al primo deploy del nuovo anno.
+const ANNO = String(new Date().getFullYear());
+const conAnno = (s: string) => s.replaceAll('{anno}', ANNO);
+
 // --- BLOG -------------------------------------------------------------
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
+      title: z.string().transform(conAnno),
       // Title per Google (senza " | Manvitech", aggiunto in automatico): se assente si usa title
-      seoTitle: z.string().max(48).optional(),
-      description: z.string().max(160, 'La meta description dovrebbe stare sotto i 160 caratteri'),
+      seoTitle: z.string().max(48).transform(conAnno).optional(),
+      description: z.string().max(160, 'La meta description dovrebbe stare sotto i 160 caratteri').transform(conAnno),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       author: z.string().default('Manvitech'),
@@ -26,9 +32,9 @@ const blog = defineCollection({
 const localSeo = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/local-seo' }),
   schema: z.object({
-    title: z.string(),
-    seoTitle: z.string().max(48).optional(),
-    description: z.string().max(160),
+    title: z.string().transform(conAnno),
+    seoTitle: z.string().max(48).transform(conAnno).optional(),
+    description: z.string().max(160).transform(conAnno),
     city: z.string(),
     region: z.string().default('Toscana'),
     // 'city' = pagina dedicata a un singolo comune prioritario
@@ -60,12 +66,12 @@ const localSeo = defineCollection({
 const services = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
   schema: z.object({
-    title: z.string(),
-    description: z.string().max(160),
+    title: z.string().transform(conAnno),
+    description: z.string().max(160).transform(conAnno),
     icon: z.string().optional(),
     order: z.number().default(0),
     emergency: z.boolean().default(false),
-    seoTitle: z.string().max(52).optional(),
+    seoTitle: z.string().max(52).transform(conAnno).optional(),
     faq: z
       .array(
         z.object({

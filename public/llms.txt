@@ -1,7 +1,7 @@
 # Manvitech
 
-> Manvitech è un'agenzia italiana (Fucecchio, FI) che realizza siti internet, SEO e
-> gestione social, e offre consulenza e interventi rapidi su siti già esistenti:
+> Manvitech è un'agenzia italiana (Fucecchio, FI) che realizza siti internet, SEO,
+> gestione social e piattaforme web su misura per aziende, e offre consulenza e interventi rapidi su siti già esistenti:
 > sicurezza, velocità, aggiornamenti, hosting, email e domini. Lavora in tutta Italia,
 > da remoto, soprattutto per piccole attività e professionisti.
 
@@ -12,6 +12,7 @@
 - [Social media](https://manvitech.it/servizi/social)
 - [Design](https://manvitech.it/servizi/design)
 - [Manutenzione e assistenza](https://manvitech.it/servizi/manutenzione-e-assistenza)
+- [Piattaforme web su misura per aziende (gestione interventi, aree clienti, prenotazioni, moduli digitali)](https://manvitech.it/servizi/piattaforme-web-aziendali)
 
 ## Consulenza e interventi rapidi su siti esistenti
 
@@ -27,6 +28,21 @@ Shopify, Wix, Squarespace e siti su misura. I prezzi non sono pubblici: ogni cas
 - [Google Business Profile](https://manvitech.it/servizi/google-business-profile)
 - [Pacchetto ore prepagato](https://manvitech.it/servizi/pacchetto-ore-prepagato)
 - [Gestione domini e DNS](https://manvitech.it/servizi/gestione-domini-e-dns)
+
+## Guide utili (dal blog)
+
+- [Quanto costa un sito internet](https://manvitech.it/blog/quanto-costa-un-sito-internet)
+- [Sito WordPress hackerato: cosa fare subito](https://manvitech.it/blog/sito-wordpress-hackerato-cosa-fare)
+- [Email in spam: SPF, DKIM e DMARC](https://manvitech.it/blog/email-in-spam-spf-dkim-dmarc)
+- [WordPress o sito statico?](https://manvitech.it/blog/wordpress-o-sito-statico)
+- [Cos'è la SEO locale](https://manvitech.it/blog/cos-e-la-seo-locale)
+- [Come controllare il tuo sito in 5 minuti](https://manvitech.it/blog/come-controllare-il-tuo-sito-in-5-minuti)
+- [Caso studio: da 3 a 40 richieste al mese per un'azienda del distretto della pelle](https://manvitech.it/blog/caso-studio-azienda-distretto-pelle)
+
+## Chi c'è dietro
+
+Manvitech è l'attività di Manuel Vita, che segue personalmente ogni progetto: [Chi siamo](https://manvitech.it/chi-siamo).
+Zona principale: Fucecchio, Empoli, San Miniato, Santa Croce sull'Arno, Pontedera e Valdarno inferiore; da remoto in tutta Italia.
 
 ## Altre pagine
 

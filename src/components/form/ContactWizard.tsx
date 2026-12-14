@@ -32,6 +32,7 @@ const SERVICE_TYPES = [
   { value: 'social', label: 'Gestione dei social' },
   { value: 'design', label: "Design e immagine del brand" },
   { value: 'manutenzione', label: 'Manutenzione e assistenza' },
+  { value: 'piattaforma', label: 'Una piattaforma su misura per la mia azienda' },
   { value: 'altro', label: 'Non sono sicuro/a' },
 ];
 
@@ -112,6 +113,17 @@ const BRANCH_QUESTIONS: Record<
       { value: 'altra-piattaforma', label: "Un'altra piattaforma" },
       { value: 'artigianale', label: 'Fatto "in casa" da qualcuno' },
       { value: 'non-so', label: 'Non lo so' },
+    ],
+  },
+  piattaforma: {
+    question: 'Cosa vorresti gestire meglio?',
+    options: [
+      { value: 'interventi', label: 'Interventi e assistenza' },
+      { value: 'scadenze', label: 'Scadenze e controlli periodici' },
+      { value: 'area-clienti', label: 'Area riservata per i clienti' },
+      { value: 'prenotazioni', label: 'Prenotazioni, turni o calendari' },
+      { value: 'moduli', label: 'Moduli, check-list, rapportini' },
+      { value: 'altro', label: "Altro, te lo spiego io" },
     ],
   },
   altro: null,

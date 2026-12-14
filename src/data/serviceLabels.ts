@@ -9,6 +9,7 @@ const labels: Record<string, string> = {
   'google-business-profile': 'Google Business Profile',
   'pacchetto-ore-prepagato': 'Pacchetto ore prepagato',
   'gestione-domini-e-dns': 'Domini e DNS',
+  'piattaforme-web-aziendali': 'Piattaforme per aziende',
 };
 export const shortLabel = (id: string, title: string) => labels[id] ?? title;
 export const EMERGENCY_TEL = '+393450639886';

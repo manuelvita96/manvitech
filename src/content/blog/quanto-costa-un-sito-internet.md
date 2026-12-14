@@ -1,6 +1,6 @@
 ---
-title: "Quanto costa un sito internet nel 2026 (e da cosa dipende davvero)"
-seoTitle: "Quanto costa un sito internet nel 2026"
+title: "Quanto costa un sito internet nel {anno} (e da cosa dipende davvero)"
+seoTitle: "Quanto costa un sito internet nel {anno}"
 description: "Una guida onesta a cosa influenza il prezzo di un sito internet: dalla complessità ai contenuti, senza cifre buttate lì a caso."
 pubDate: 2026-05-12
 category: "Business"

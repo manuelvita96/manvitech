@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
+import { pubOpen, pubClose } from '../lib/schedule';
 
 const services = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -30,7 +31,7 @@ const sections = [
   },
   {
     title: 'Articoli del blog',
-    links: posts.map((p) => ({ label: p.data.title, href: `/blog/${p.id}` })),
+    links: posts.map((p) => ({ label: p.data.title, href: `/blog/${p.id}`, publish: p.data.pubDate })),
   },
   {
     title: 'Comuni',
@@ -66,10 +67,14 @@ const sections = [
         <div>
           <h2 class="font-display text-base font-semibold text-ink-900">{section.title}</h2>
           <ul class="mt-3 space-y-2">
-            {section.links.map((link) => (
-              <li>
-                <a href={link.href} class="text-sm text-ink-500 hover:text-brand-600">{link.label}</a>
-              </li>
+            {section.links.map((link: { label: string; href: string; publish?: Date }) => (
+              <Fragment>
+                {link.publish && <Fragment set:html={pubOpen(link.publish)} />}
+                <li>
+                  <a href={link.href} class="text-sm text-ink-500 hover:text-brand-600">{link.label}</a>
+                </li>
+                {link.publish && <Fragment set:html={pubClose} />}
+              </Fragment>
             ))}
           </ul>
         </div>

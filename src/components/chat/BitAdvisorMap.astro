@@ -12,7 +12,7 @@
     <span class="hud-step" id="hudStep">Passo 1/6</span>
     <div class="hud-bar"><div class="hud-bar-fill" id="hudBarFill" style="width:16.6%"></div></div>
     <span class="hud-stars" id="hudStars">⭐ 0</span>
-    <button class="hud-sound" id="hudSound" aria-label="Audio">🔊</button>
+    <button class="hud-sound" id="hudSound" aria-label="Attiva o disattiva i suoni" aria-pressed="false">🔇</button>
     <button class="hud-sound" id="hudRestart" aria-label="Ricomincia da capo" title="Ricomincia da capo">↺</button>
   </div>
 
@@ -71,10 +71,12 @@
     --gold:#FFC94D;
     --shadow-card: 0 18px 40px -18px rgba(38,32,24,0.35);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  button, a, svg, .fork-hint, .choice-btn { -webkit-tap-highlight-color: transparent; outline: none; -webkit-touch-callout: none; }
-  button:focus, .fork-hint:focus, svg:focus { outline: none; }
-  .map-wrap svg * { -webkit-tap-highlight-color: transparent; }
+  /* tutto limitato a .game-card: prima queste regole valevano per l'intera
+     pagina e toglievano il contorno di focus anche a menu e link (accessibilità) */
+  .game-card, .game-card * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  .game-card button, .game-card svg, .game-card .fork-hint { -webkit-touch-callout: none; }
+  .game-card button:focus:not(:focus-visible), .game-card .fork-hint:focus:not(:focus-visible), .game-card svg:focus { outline: none; }
+  .game-card button:focus-visible { outline: 3px solid var(--accent-500); outline-offset: 2px; }
   .game-card {
     width: 100%; max-width: 460px; margin: 0 auto; background: var(--paper); border-radius: 28px;
     overflow: hidden; border: 1px solid var(--ink-100); box-shadow: var(--shadow-card);
@@ -169,6 +171,11 @@
   .bit-btn-primary:disabled { opacity:.45; cursor:not-allowed; }
   .consent { display:flex; gap:8px; align-items:flex-start; font-size:11.5px; color: var(--ink-700); }
   .consent input { margin-top:2px; accent-color: var(--brand-500); }
+  .consent a { color: var(--brand-600); font-weight: 700; text-decoration: underline; }
+  .advice-card { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--ink-50); border: 1px dashed var(--brand-500); font-size: 13px; color: var(--ink-700); }
+  .advice-card strong { display:block; font-family:'Baloo 2', sans-serif; font-size: 14px; color: var(--ink-900); margin-bottom: 4px; }
+  .advice-card a { color: var(--brand-600); font-weight: 800; text-decoration: none; }
+  .advice-card a:hover { text-decoration: underline; }
   .success-banner { display:flex; gap:8px; align-items:center; background: var(--brand-100); color: var(--brand-600); font-weight:800; font-size:13px; padding:10px 14px; border-radius:12px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -312,7 +319,7 @@
     nodes: [{ x: 200, y: NODE_Y[0] }],
     pastForks: [], // bivi già superati: il ramo non scelto resta sempre visibile
     combo: 0,
-    soundOn: true,
+    soundOn: false, // spento di default: chi vuole i suoni li accende dal 🔇
     phase: 'name' // name | question | arriving | summary | done
   };
 
@@ -1319,6 +1326,8 @@
   document.getElementById('hudSound').addEventListener('click', function () {
     state.soundOn = !state.soundOn;
     this.textContent = state.soundOn ? '🔊' : '🔇';
+    this.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
+    if (state.soundOn) sounds.tap();
   });
 
   /* ============ RISPOSTE / UI AREA ============ */
@@ -1327,7 +1336,7 @@
   function renderNameForm() {
     answersEl.innerHTML =
       '<div class="name-row">' +
-        '<input id="nameInput" class="text-input" placeholder="Scrivi qui il tuo nome…" autofocus />' +
+        '<input id="nameInput" class="text-input" placeholder="Scrivi qui il tuo nome…" aria-label="Il tuo nome" autocomplete="given-name" />' +
         '<button id="nameBtn" class="bit-btn-primary" disabled>Parti</button>' +
       '</div>';
     var input = document.getElementById('nameInput');
@@ -1335,6 +1344,9 @@
     input.addEventListener('input', function () { btn.disabled = !input.value.trim(); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && input.value.trim()) submitName(); });
     btn.addEventListener('click', submitName);
+    // il focus automatico solo dopo un'azione dell'utente (es. "ricomincia"),
+    // mai all'apertura della pagina: altrimenti scorre fino al gioco saltando il titolo
+    if (state.userStarted) input.focus({ preventScroll: true });
     function submitName() {
       var val = input.value.trim(); if (!val) return;
       state.data.name = val;
@@ -1360,13 +1372,37 @@
     document.getElementById('btnRight').addEventListener('click', function () { chooseOption('right'); });
   }
 
+  // Il "consiglio" vero e proprio: in base alle risposte, Bit indica il servizio
+  // (e lo strumento gratuito) da cui ha più senso partire.
+  function getAdvice(d) {
+    if (d.hasSite === 'ha-gia-sito' && d.siteProblem === 'lento') {
+      return { title: 'Partirei dalla velocità', text: 'Un sito lento fa scappare i clienti prima ancora che leggano. Intanto puoi misurarlo con il ', links: [['check-up gratuito', '/strumenti/check-up'], ['velocità del sito', '/servizi/velocita-sito-a-pacchetto']] };
+    }
+    if (d.hasSite === 'ha-gia-sito') {
+      return { title: 'Partirei da un check del sito', text: 'Spesso non serve rifarlo da zero: prima capiamo perché non porta contatti. Intanto puoi provare il ', links: [['check-up gratuito', '/strumenti/check-up'], ['consulenza sul sito esistente', '/servizi/consulenza-sito-esistente']] };
+    }
+    if (d.businessType === 'negozio-locale') {
+      return { title: 'Sito vetrina + Google Maps', text: 'Per un’attività locale il primo passo è farsi trovare in zona: scheda Google curata e un sito semplice e veloce. Dai un’occhiata a ', links: [['Google Business Profile', '/servizi/google-business-profile'], ['siti internet', '/servizi/siti-internet']] };
+    }
+    return { title: 'Un sito su misura, fatto per farti contattare', text: 'Per professionisti e aziende conta essere chiari su cosa fai e rendere facile chiederti un preventivo. Vedi ', links: [['siti internet', '/servizi/siti-internet'], ['piattaforme per aziende', '/servizi/piattaforme-web-aziendali']] };
+  }
+  function adviceHtml() {
+    var a = getAdvice(state.data);
+    var links = a.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join(' e ');
+    return '<div class="advice-card"><strong>💡 Il consiglio di Bit: ' + a.title + '</strong>' + a.text + links + '.</div>';
+  }
+
   function renderSummaryForm() {
     var firstName = state.data.name.split(' ')[0];
+    var askUrl = state.data.hasSite === 'ha-gia-sito';
     answersEl.innerHTML =
+      adviceHtml() +
       '<form class="email-form" id="summaryForm">' +
-        '<input type="email" required id="emailInput" class="text-input" placeholder="La tua email *" />' +
-        '<input id="phoneInput" class="text-input" placeholder="Telefono (facoltativo)" />' +
-        '<label class="consent"><input type="checkbox" required id="consentInput" /><span>Ho letto l’informativa privacy e acconsento al trattamento dei miei dati. *</span></label>' +
+        '<input type="email" required id="emailInput" class="text-input" placeholder="La tua email *" aria-label="La tua email" autocomplete="email" />' +
+        '<input type="tel" id="phoneInput" class="text-input" placeholder="Telefono (facoltativo)" aria-label="Telefono (facoltativo)" autocomplete="tel" />' +
+        (askUrl ? '<input type="text" inputmode="url" id="siteUrlInput" class="text-input" placeholder="Link del tuo sito (facoltativo)" aria-label="Link del tuo sito (facoltativo)" />' : '') +
+        '<textarea id="noteInput" class="text-input" rows="2" style="border-radius:12px;resize:vertical;" placeholder="Vuoi aggiungere qualcosa? (facoltativo)" aria-label="Note (facoltative)"></textarea>' +
+        '<label class="consent"><input type="checkbox" required id="consentInput" /><span>Ho letto l’<a href="/privacy-policy" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato/a. *</span></label>' +
         '<button type="submit" class="bit-btn-primary" id="submitBtn" disabled style="width:fit-content;">Invia a Bit</button>' +
       '</form>';
     var email = document.getElementById('emailInput');
@@ -1379,6 +1415,9 @@
       e.preventDefault();
       state.data.email = email.value;
       state.data.phone = document.getElementById('phoneInput').value;
+      var urlEl = document.getElementById('siteUrlInput');
+      state.data.siteUrl = urlEl ? urlEl.value.trim() : '';
+      state.data.note = document.getElementById('noteInput').value.trim();
       submitLead();
     });
   }
@@ -1498,7 +1537,7 @@
     }, 300);
 
     var firstName = state.data.name.split(' ')[0];
-    say('bit', 'Siamo arrivati! Lascia qui la tua email' + (firstName ? ', ' + firstName : '') + ': il team di manvitech ti ricontatta a breve. 🙂', function () {
+    say('bit', 'Siamo arrivati! Lascia qui la tua email' + (firstName ? ', ' + firstName : '') + ': Manuel ti ricontatta a breve. Intanto, ecco il mio consiglio 👇', function () {
       renderSummaryForm();
     });
   }
@@ -1528,7 +1567,8 @@
       name: state.data.name,
       hasSite: state.data.hasSite,
       siteProblem: state.data.siteProblem,
-      siteUrl: '',
+      siteUrl: state.data.siteUrl || '',
+      note: state.data.note || '',
       businessType: state.data.businessType,
       targetAudience: state.data.targetAudience,
       timeline: state.data.timeline,
@@ -1548,12 +1588,13 @@
       if (!res.ok) throw new Error('Errore invio');
       state.phase = 'done';
       clearProgress();
+      try { window.umami && window.umami.track('chiedi-a-bit'); } catch (e) {}
       celebrateCombo();
       sounds.celebrate();
       launchConfetti();
-      answersEl.innerHTML = '<div class="success-banner">🎉 Missione compiuta! Ti ricontattiamo presto.</div>';
+      answersEl.innerHTML = adviceHtml() + '<div class="success-banner">🎉 Missione compiuta! Ti ricontattiamo presto.</div>';
       var firstName = state.data.name.split(' ')[0];
-      say('bit', 'Fatto' + (firstName ? ', ' + firstName : '') + '! 🎉 Ho passato tutto al team: ti ricontattiamo entro 24 ore lavorative.');
+      say('bit', 'Fatto' + (firstName ? ', ' + firstName : '') + '! 🎉 Ho passato tutto a Manuel: ti ricontatta entro 24 ore lavorative.');
       bumpWaveFigure();
     }).catch(function () {
       submitBtn.disabled = false; submitBtn.textContent = 'Invia a Bit';
@@ -1633,6 +1674,7 @@
   /* ============ AVVIO ============ */
   function doReset() {
     clearProgress();
+    state.userStarted = true;
     var soundWas = state.soundOn;
     state.stepIndex = 0;
     state.data = { name: '', hasSite:'', siteProblem:'', businessType:'', targetAudience:'', timeline:'', email:'', phone:'', consent:false };

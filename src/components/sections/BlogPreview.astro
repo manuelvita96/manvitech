@@ -1,10 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
+import PostCard from '../PostCard.astro';
+import { pubOpen, pubClose, isFuture } from '../../lib/schedule';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
-
-const dateFormatter = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+// Tutti i programmati + i 3 più recenti già usciti: online la Edge Function
+// toglie quelli non ancora usciti e lascia solo i primi 3 rimasti.
+const scheduled = allPosts.filter((p) => isFuture(p.data.pubDate));
+const published = allPosts.filter((p) => !isFuture(p.data.pubDate)).slice(0, 3);
+const posts = [...scheduled, ...published];
 ---
 
 {posts.length > 0 && (
@@ -22,24 +28,11 @@ const dateFormatter = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 
 
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
-          <a
-            href={`/blog/${post.id}`}
-            data-reveal
-            style={`transition-delay: ${i * 80}ms; box-shadow: var(--shadow-card);`}
-            class="group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:-translate-y-1"
-          >
-            <div class="aspect-[16/10] w-full bg-gradient-to-br from-brand-100 to-accent-400/20"></div>
-            <div class="flex flex-1 flex-col p-6">
-              <span class="text-xs font-semibold uppercase tracking-wide text-brand-600">{post.data.category}</span>
-              <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink-900 group-hover:text-brand-600">
-                {post.data.title}
-              </h3>
-              <p class="mt-2 line-clamp-2 text-sm text-ink-500">{post.data.description}</p>
-              <time datetime={post.data.pubDate.toISOString()} class="mt-4 text-xs text-ink-400">
-                {dateFormatter.format(post.data.pubDate)}
-              </time>
-            </div>
-          </a>
+          <Fragment>
+            <Fragment set:html={pubOpen(post.data.pubDate, 'home', 3)} />
+            <PostCard post={post} headingLevel="h3" reveal style={` transition-delay: ${(i % 3) * 80}ms;`} />
+            <Fragment set:html={pubClose} />
+          </Fragment>
         ))}
       </div>
     </div>

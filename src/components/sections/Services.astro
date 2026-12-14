@@ -36,6 +36,12 @@ const services = [
     href: '/servizi/manutenzione-e-assistenza',
     icon: 'shield',
   },
+  {
+    title: 'Piattaforme per aziende',
+    description: 'Interventi, clienti, richieste e squadra in un unico posto, al posto di Excel e chat sparse.',
+    href: '/servizi/piattaforme-web-aziendali',
+    icon: 'layers',
+  },
 ];
 
 const icons: Record<string, string> = {
@@ -45,6 +51,7 @@ const icons: Record<string, string> = {
   palette: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.6 1.5-1.5 0-.4-.15-.75-.4-1.05-.24-.3-.4-.65-.4-1.05 0-.9.7-1.5 1.6-1.5H16a4 4 0 0 0 4-4c0-4.4-3.6-8-8-8ZM7 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM10 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM15 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM17 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
   wrench: 'M14.7 6.3a4 4 0 0 0-5.6 4.6L3 17l3 3 6.1-6.1a4 4 0 0 0 4.6-5.6l-2.6 2.6-2-2 2.6-2.6Z',
   shield: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3ZM9.5 12l1.8 1.8L15 10',
+  layers: 'M12 3 3 7.5l9 4.5 9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
 };
 ---
 
@@ -65,7 +72,7 @@ const icons: Record<string, string> = {
         href={service.href}
         data-reveal
         style={`transition-delay: ${i * 70}ms; box-shadow: var(--shadow-card);`}
-        class="group relative flex flex-col rounded-3xl border border-ink-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1"
+        class:list={[i === 6 && "lg:col-start-2", "group relative flex flex-col rounded-3xl border border-ink-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1"]}
       >
         <div
           class="flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110"

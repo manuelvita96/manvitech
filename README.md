@@ -54,6 +54,25 @@ Contenuto in Markdown...
 
 Il file diventa automaticamente disponibile su `/blog/nome-articolo`.
 
+#### Anno corrente nei titoli
+
+In `title`, `seoTitle` e `description` puoi scrivere `{anno}` (es. `"Quanto costa un sito internet nel {anno}"`):
+alla build diventa l'anno in corso, quindi si aggiorna da solo al primo deploy del nuovo anno.
+Funziona solo nel frontmatter, non nel testo dell'articolo. Nell'immagine social meglio non mettere l'anno.
+
+#### Articoli programmati (un deploy al mese)
+
+Puoi caricare in un colpo solo tutti gli articoli del mese, ognuno con la sua `pubDate` futura:
+online restano invisibili fino a quella data (dalle 01:00 ora italiana) e poi compaiono da soli,
+senza nuovi deploy. Prima della data l'articolo risponde 404 e non compare in home, nel blog,
+nella mappa del sito né nella sitemap.
+
+Se ne occupa la Edge Function `netlify/edge-functions/scheduled-posts.ts` (vedi anche
+`src/lib/schedule.ts`): non consuma crediti oltre alle normali visite. In locale
+(`npm run dev` / `npm run preview`) la funzione non gira, quindi vedi anche gli articoli
+futuri: comodo per rileggerli. Ricordati di creare anche l'immagine
+`public/images/og/blog/nome-articolo.jpg`, usata per i social e come anteprima nelle card.
+
 ### Una nuova landing page local SEO
 
 Crea un file in `src/content/local-seo/nome-citta.md`:

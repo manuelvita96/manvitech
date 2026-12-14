@@ -1,0 +1,53 @@
+---
+// Card di un articolo, usata in home e nella pagina del blog.
+// Mostra come anteprima l'immagine social dell'articolo (stessa grafica che
+// compare su WhatsApp e Facebook), se esiste; altrimenti il riquadro sfumato.
+import { existsSync } from 'node:fs';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+  class?: string;
+  style?: string;
+  reveal?: boolean;
+}
+
+const { post, headingLevel = 'h2', eager = false, class: extraClass, style, reveal = false } = Astro.props;
+const Heading = headingLevel;
+const thumb = `/images/og/blog/${post.id}.jpg`;
+const hasThumb = existsSync(`./public${thumb}`);
+const dateFormatter = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<a
+  href={`/blog/${post.id}`}
+  data-reveal={reveal ? '' : undefined}
+  style={`box-shadow: var(--shadow-card);${style ?? ''}`}
+  class:list={['group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:-translate-y-1', extraClass]}
+>
+  {hasThumb ? (
+    <img
+      src={thumb}
+      alt=""
+      width="1200"
+      height="630"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class="aspect-[1200/630] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+  ) : (
+    <div class="aspect-[1200/630] w-full bg-gradient-to-br from-brand-100 to-accent-400/20"></div>
+  )}
+  <div class="flex flex-1 flex-col p-6">
+    <span class="text-xs font-semibold uppercase tracking-wide text-brand-600">{post.data.category}</span>
+    <Heading class="mt-2 font-display text-lg font-semibold leading-snug text-ink-900 group-hover:text-brand-600">
+      {post.data.title}
+    </Heading>
+    <p class="mt-2 line-clamp-3 text-sm text-ink-500">{post.data.description}</p>
+    <time datetime={post.data.pubDate.toISOString()} class="mt-auto pt-4 text-xs text-ink-400">
+      {dateFormatter.format(post.data.pubDate)}
+    </time>
+  </div>
+</a>

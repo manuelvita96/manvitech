@@ -1,68 +1,150 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import GrowthIllustration from '../components/illustrations/GrowthIllustration.astro';
+
+// Pagina "chi siamo" come profilo della persona: gli articoli del blog la
+// indicano già come pagina dell'autore, qui la rendiamo esplicita.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: 'https://manvitech.it/chi-siamo',
+  inLanguage: 'it-IT',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://manvitech.it/chi-siamo#manuel',
+    name: 'Manuel Vita',
+    jobTitle: 'Web developer e consulente SEO',
+    image: 'https://manvitech.it/images/manuel-vita.jpg',
+    description:
+      'Realizza siti internet, SEO, social e piattaforme web su misura per piccole e medie imprese della zona di Fucecchio, Empoli e San Miniato. Il primo sito nel 2016.',
+    url: 'https://manvitech.it/chi-siamo',
+    worksFor: { '@id': 'https://manvitech.it/#organization' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Fucecchio', addressRegion: 'FI', addressCountry: 'IT' },
+    knowsAbout: ['Siti internet', 'SEO', 'SEO locale', 'WordPress', 'Sicurezza dei siti web', 'Piattaforme web aziendali'],
+  },
+};
 ---
 
 <Layout
   title="Chi siamo"
-  description="Dietro Manvitech c'è Manuel Vita: un professionista che si occupa di siti internet, SEO e social a Fucecchio, in provincia di Firenze."
+  description="Dietro Manvitech c'è Manuel Vita, nato e cresciuto a Fucecchio: siti internet, SEO, social e piattaforme web per le piccole e medie imprese della zona."
+  type="profile"
+  jsonLd={jsonLd}
 >
   <section class="container-page py-16 sm:py-24">
-    <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div class="text-center lg:text-left">
+    <div class="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div class="order-2 text-center lg:order-1 lg:text-left">
         <span class="badge" data-reveal>Chi c'è dietro Manvitech</span>
-        <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl" data-reveal style="transition-delay: 80ms;">
-          Ciao, sono Manuel
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-5xl" data-reveal style="transition-delay: 80ms;">
+          Ciao, sono <span class="text-gradient">Manuel</span>
         </h1>
         <p class="mt-5 text-lg leading-relaxed text-ink-500" data-reveal style="transition-delay: 160ms;">
-          Mi occupo di siti internet, SEO e social da Fucecchio, e lavoro con attività di tutta
-          la zona — e non solo. Niente team enorme dietro le quinte: quando scrivi a Manvitech,
-          rispondo io.
+          Sono nato e cresciuto a Fucecchio, e da qui mi occupo di siti internet, SEO, social e
+          piattaforme web per le piccole e medie attività della zona — e non solo. Niente team
+          enorme dietro le quinte: quando scrivi a Manvitech, rispondo io.
         </p>
+        <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start" data-reveal style="transition-delay: 240ms;">
+          <a href="/contatti" class="btn-primary w-full sm:w-auto">Raccontami il tuo progetto</a>
+          <a href="tel:+393450639886" class="btn-ghost w-full sm:w-auto">Chiamami: 345 063 9886</a>
+        </div>
       </div>
-      <div class="mx-auto w-full max-w-sm lg:max-w-none" data-reveal="scale" data-parallax="0.05" style="transition-delay: 200ms;">
-        <GrowthIllustration />
+
+      <div class="order-1 mx-auto w-full max-w-[18rem] sm:max-w-xs lg:order-2 lg:max-w-sm" data-reveal="scale" style="transition-delay: 120ms;">
+        <div class="relative">
+          <div
+            aria-hidden="true"
+            class="blob pointer-events-none absolute -inset-6 opacity-40 blur-2xl"
+            style="background: linear-gradient(135deg, var(--color-brand-400), var(--color-accent-500));"
+          ></div>
+          <img
+            src="/images/manuel-vita-800.webp"
+            srcset="/images/manuel-vita-480.webp 480w, /images/manuel-vita-800.webp 800w"
+            sizes="(min-width: 1024px) 384px, 320px"
+            width="800"
+            height="1000"
+            alt="Manuel Vita, fondatore di Manvitech"
+            fetchpriority="high"
+            class="relative aspect-[4/5] w-full rounded-[2rem] border-4 border-white object-cover"
+            style="box-shadow: var(--shadow-card);"
+          />
+          <span
+            class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-700"
+            style="box-shadow: var(--shadow-card);"
+          >
+            📍 Fucecchio (FI) · dal 2016
+          </span>
+        </div>
       </div>
     </div>
 
-    <div class="prose-article mx-auto mt-16 max-w-2xl" data-reveal>
+    <div class="prose-article mx-auto mt-20 max-w-2xl" data-reveal>
       <h2>Come è iniziata</h2>
       <p>
-        Ho iniziato a costruire siti internet per curiosità, prima ancora che per lavoro: mi
-        piaceva capire come funzionavano le cose "dietro" a un sito, non solo come apparivano.
-        Con il tempo quella curiosità è diventata un mestiere, e oggi aiuto attività e
-        professionisti a fare la stessa cosa che ho imparato io: costruire qualcosa che funzioni
-        davvero, non solo che sia bello da guardare.
+        Il mio primo sito l'ho realizzato nel 2016 per un amico che vendeva cravatte
+        personalizzate. Mi incuriosiva capire cosa c'era "dietro" a un sito, non solo come
+        appariva — e mi piaceva vedere che quel lavoro serviva davvero alla sua attività. Da lì la
+        curiosità è diventata un mestiere.
       </p>
-      <h2>Perché lavoro così</h2>
+
+      <h2>Perché ho scelto di lavorare così</h2>
       <p>
-        Non propongo mai la stessa soluzione a due clienti diversi. Ogni attività ha un pubblico,
-        un obiettivo e un budget diversi, e il sito (o la strategia social, o il lavoro SEO) deve
-        essere costruito attorno a quello — non il contrario. Preferisco dire onestamente cosa non
-        serve, piuttosto che vendere qualcosa che non ti aiuterebbe davvero.
+        Avrei potuto cercare un posto in una multinazionale. Ho preferito un lavoro in cui conosco
+        le persone per cui lavoro e vedo i risultati di quello che faccio: migliorare davvero le
+        cose per le attività della mia zona, invece di essere un numero che un cliente non lo
+        incontra mai.
       </p>
+
+      <h2>Come lavoro</h2>
+      <p>
+        Collaborare con le piccole e medie imprese per me è la parte più bella di questo lavoro.
+        Prima ascolto: come lavori, chi sono i tuoi clienti, cosa ti fa perdere tempo. Solo dopo
+        propongo qualcosa, e solo quello che serve davvero: nessun investimento inutile o
+        esagerato.
+      </p>
+      <p>
+        Se una cosa non ti serve te lo dico, anche quando per me vorrebbe dire fatturare di più.
+        Preferisco un cliente soddisfatto, che torna e mi presenta altri, a un preventivo più
+        grosso.
+      </p>
+
+      <h2>Un lavoro di cui vado fiero</h2>
+      <p>
+        Di recente ho realizzato un gestionale su misura per un'azienda che si occupa di
+        manutenzioni. Le schede degli interventi erano difficili da tenere in ordine: oggi sono
+        finalmente organizzate in un unico posto, e l'azienda riesce a seguire meglio i propri
+        clienti. È il tipo di risultato che mi piace di più: non solo "un sito nuovo", ma il lavoro
+        di tutti i giorni che diventa più semplice. Se ti interessa qualcosa di simile, ecco le
+        <a href="/servizi/piattaforme-web-aziendali">piattaforme web su misura per aziende</a>.
+      </p>
+
       <h2>Con chi lavoro</h2>
       <p>
         Soprattutto piccole e medie attività, artigiani e professionisti della zona tra Fucecchio,
-        Empoli, San Miniato e dintorni — ma lavoro comodamente anche a distanza con clienti in
-        tutta Italia. Se vuoi sapere se il tuo progetto rientra in quello che faccio, scrivimi:
-        te lo dico onestamente.
+        Empoli, San Miniato e dintorni, dove posso anche venire di persona — ma lavoro comodamente
+        a distanza con clienti in tutta Italia. Se vuoi sapere se il tuo progetto rientra in quello
+        che faccio, scrivimi: te lo dico onestamente.
+      </p>
+
+      <h2>Fuori dal lavoro</h2>
+      <p>
+        Quando spengo il computer mi piace creare con le mani: faccio saponette, cucio e lavoro la
+        pelle che viene scartata per trasformarla in qualcosa di nuovo. In fondo è lo stesso
+        approccio che uso con i siti: partire da quello che c'è e farne qualcosa di utile.
       </p>
     </div>
 
-    <div class="mx-auto mt-16 grid max-w-3xl gap-6 sm:grid-cols-3" data-reveal>
-      <div class="rounded-2xl border border-ink-100 p-6 text-center">
-        <div class="font-display text-3xl font-bold text-brand-600">100%</div>
-        <p class="mt-1 text-sm text-ink-500">Su misura, mai copia-incolla</p>
-      </div>
-      <div class="rounded-2xl border border-ink-100 p-6 text-center">
-        <div class="font-display text-3xl font-bold text-brand-600">Ultra</div>
-        <p class="mt-1 text-sm text-ink-500">Veloce al caricamento</p>
-      </div>
-      <div class="rounded-2xl border border-ink-100 p-6 text-center">
-        <div class="font-display text-3xl font-bold text-brand-600">Zero</div>
-        <p class="mt-1 text-sm text-ink-500">Intermediari, parli con me</p>
-      </div>
+    <div class="mx-auto mt-16 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {[
+        { icon: '⚡', title: 'Rispondo in giornata', text: 'Nei giorni lavorativi, senza centralini né ticket.' },
+        { icon: '💬', title: 'Senza tecnicismi', text: 'Ti spiego le cose in modo chiaro, per decidere con calma.' },
+        { icon: '🔓', title: 'Niente vincoli nascosti', text: 'Nessun canone obbligatorio: il sito è tuo al 100%.' },
+        { icon: '🚗', title: 'Vengo di persona', text: 'In zona ci vediamo dal vivo, nella tua attività.' },
+      ].map((item) => (
+        <div class="rounded-2xl border border-ink-100 bg-white p-6 text-center" style="box-shadow: var(--shadow-card);">
+          <div class="text-3xl" aria-hidden="true">{item.icon}</div>
+          <p class="mt-3 font-display font-semibold text-ink-900">{item.title}</p>
+          <p class="mt-1 text-sm text-ink-500">{item.text}</p>
+        </div>
+      ))}
     </div>
 
     <div class="mt-14 text-center" data-reveal>
