@@ -19,3 +19,7 @@ node_modules/
 
 # logs
 npm-debug.log*
+
+# file di lavoro, non fanno parte del sito
+Claude outputs/
+_da-eliminare/

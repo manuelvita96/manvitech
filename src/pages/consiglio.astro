@@ -1,34 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BitAvatar from '../components/illustrations/BitAvatar.astro';
-import BitAdvisorMap from '../components/chat/BitAdvisorMap.astro';
+import Bottega from '../components/chat/Bottega.astro';
 ---
 
 <Layout
-  title="Chiedi consiglio a Bit — Manvitech"
-  description="Rispondi a qualche domanda veloce nella chat con Bit: ti aiuta a capire da dove partire con il tuo sito, poi ti ricontattiamo noi."
+  title="Costruiamo la tua bottega: da dove partire con il sito"
+  description="Rispondi a quattro domande e guarda Manuel costruire la tua bottega, un pezzo alla volta. Alla fine sai da dove partire con il tuo sito."
 >
   <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
   <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link slot="head" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <section class="container-page py-16 sm:py-24">
-    <div class="mx-auto max-w-xl text-center" data-reveal>
-      <span class="badge">Due minuti, senza impegno</span>
+  <link slot="head" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <section class="container-page py-8 sm:py-10">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <span class="badge">Un minuto, senza impegno</span>
       <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
-        Non sai da dove iniziare? <span class="text-gradient">Chiedi a Bit</span>
+        Non sai da dove iniziare? <span class="text-gradient">Costruiamo insieme</span>
       </h1>
       <p class="mt-4 text-ink-500">
-        Rispondi a qualche domanda veloce nella chat qui sotto: Bit ti aiuta a capire cosa ti
-        serve davvero, poi lasci i tuoi contatti e ci pensiamo noi.
+        Tu scegli i pezzi, Manuel costruisce la tua bottega. Quattro domande veloci per capire
+        cosa serve davvero al tuo sito.
       </p>
     </div>
 
-    <div class="mx-auto mt-6 w-40 sm:w-48" data-reveal="scale" data-parallax="0.05">
-      <BitAvatar />
-    </div>
-
-    <div class="mx-auto mt-8 max-w-xl" data-reveal>
-      <BitAdvisorMap />
+    <div class="mx-auto mt-8 max-w-6xl">
+      <Bottega />
     </div>
 
     <p class="mx-auto mt-8 max-w-xl text-center text-sm text-ink-400">
@@ -39,7 +34,7 @@ import BitAdvisorMap from '../components/chat/BitAdvisorMap.astro';
 
   <!--
     Form statico "ombra", nascosto: serve solo a far rilevare a Netlify, in
-    fase di build, tutti i campi del form dinamico React (che a runtime
+    fase di build, tutti i campi del form dinamico del gioco (che a runtime
     mostra solo un pezzo di conversazione alla volta). Stesso meccanismo già
     usato in /contatti — vedi commento lì per i dettagli.
   -->

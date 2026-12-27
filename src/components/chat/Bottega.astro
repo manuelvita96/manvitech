@@ -1,0 +1,68 @@
+---
+// Minigioco "Manuel costruisce la tua bottega" (/consiglio). Nessuna prop richiesta.
+//   src/scripts/bottega/gioco.js  domande, consigli, invio a Netlify Forms
+//   src/scripts/bottega/scena.js  scena 3D (three.js), scaricata solo dopo "Gioca"
+//   public/bottega/               modello, immagini e luci precalcolate
+// Se aggiungi un campo all'invio, aggiungilo anche al form nascosto in consiglio.astro.
+---
+
+<div class="bt">
+  <div class="bt-stage" id="bt-stage" tabindex="0" role="group" aria-label="La bottega in 3D. Scegli con le frecce sinistra e destra oppure con i bottoni.">
+    <div class="bt-hud"><span id="bt-step">Passo 1 di 6</span><span class="bt-track"><i id="bt-bar"></i></span><button type="button" id="bt-again">Ricomincia</button></div>
+    <div class="bt-load"><span id="bt-loadtxt">Prepariamo il cantiere…</span><div><i id="bt-loadbar"></i></div></div>
+    <button type="button" class="bt-play" id="bt-play">Gioca</button>
+  </div>
+  <div class="bt-panel" aria-live="polite">
+    <p class="bt-say" id="bt-say">Ciao, sono Manuel! Costruisco siti e oggi costruisco la tua bottega. Come ti chiami?</p>
+    <div id="bt-ans"></div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/bottega/gioco.js';
+</script>
+
+<style is:global>
+  .bt { --bt-ink: #241c17; --bt-soft: #66584c; --bt-line: #e2d5c3; --bt-orange: #ed7d31; --bt-pink: #f0396a; display: grid; overflow: hidden; border: 1px solid var(--bt-line); border-radius: 28px; background: #fbf6ee; color: var(--bt-ink); box-shadow: 0 24px 60px -28px rgb(60 35 25 / 0.5); }
+  .bt button { cursor: pointer; }
+  .bt :focus-visible { outline: 3px solid var(--bt-pink); outline-offset: 2px; }
+  .bt-stage { position: relative; overflow: hidden; height: clamp(340px, 60svh, 560px); background: #5b4a4a url('/bottega/anteprima.webp') center / cover; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .bt-stage:focus-visible { outline-offset: -4px; border-radius: 28px; }
+  .bt-stage::after { content: ''; position: absolute; inset: 0 0 auto; height: 100px; background: linear-gradient(rgb(20 12 16 / 0.6), transparent); pointer-events: none; z-index: 1; }
+  .bt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; opacity: 0; transition: opacity 1s; }
+  .bt-stage.ready canvas { opacity: 1; }
+  .bt-hud { position: absolute; inset: 12px 14px auto; z-index: 2; display: flex; gap: 10px; align-items: center; color: #fff; font-weight: 600; font-size: 13px; }
+  .bt-track { flex: 1; height: 5px; border-radius: 9px; background: rgb(255 255 255 / 0.28); overflow: hidden; }
+  .bt-track i { display: block; height: 100%; width: 6%; border-radius: 9px; background: linear-gradient(90deg, var(--bt-orange), var(--bt-pink)); transition: width 0.8s; }
+  .bt-hud button { min-height: 44px; padding: 0 16px; border-radius: 99px; background: rgb(36 28 23 / 0.62); font-size: 14px; }
+  .bt-load { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 12px; color: #fff; text-align: center; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+  .bt-stage.loading:not(.ready) .bt-load { opacity: 1; background: rgb(30 20 24 / 0.45); }
+  .bt-load div { width: 220px; height: 5px; margin: auto; border-radius: 9px; background: rgb(255 255 255 / 0.3); overflow: hidden; }
+  .bt-load i { display: block; height: 100%; width: 0; background: #fff; }
+  .bt-play { position: absolute; inset: 0; z-index: 3; margin: auto; width: max-content; height: 60px; padding: 0 40px; border-radius: 99px; background: linear-gradient(120deg, #c8551a, #d02457); color: #fff; font: 700 20px var(--font-display); box-shadow: 0 14px 40px rgb(30 15 20 / 0.5); transition: transform 0.15s; }
+  .bt-play:hover { transform: scale(1.05); }
+  .bt-panel { padding: 18px 18px 22px; min-height: 206px; }
+  .bt-say { margin: 0 0 14px; min-height: 3em; font-size: 17px; font-weight: 500; line-height: 1.45; }
+  .bt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bt-pair button { min-height: 64px; padding: 10px 12px; border: 1.5px solid var(--bt-line); border-radius: 14px; background: #fff; font-weight: 600; transition: border-color 0.15s, background 0.15s, transform 0.1s; }
+  .bt-pair button:hover { border-color: var(--bt-orange); background: #fff5ec; }
+  .bt-pair button:active { transform: scale(0.98); }
+  .bt-name { display: flex; gap: 8px; }
+  .bt-form { display: grid; gap: 10px; }
+  .bt input:not([type='checkbox']), .bt textarea { width: 100%; min-width: 0; padding: 11px 14px; border: 1.5px solid #cdbda8; border-radius: 12px; background: #fff; font-size: 16px; }
+  .bt .bt-go { flex: none; min-height: 46px; padding: 0 24px; border-radius: 12px; background: var(--bt-ink); color: #fff; font-weight: 600; justify-self: start; }
+  .bt .bt-go:disabled { opacity: 0.42; cursor: not-allowed; }
+  .bt-ok { display: flex; gap: 9px; font-size: 13.5px; line-height: 1.4; color: var(--bt-soft); }
+  .bt-ok input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: var(--bt-orange); }
+  .bt-ok a, .bt-tip a { color: #a8470f; font-weight: 600; text-decoration: underline; }
+  .bt-tip { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #f3e7d6; font-size: 14.5px; line-height: 1.45; }
+  .bt-tip b { display: block; }
+  .bt-err { margin: 0; color: #a8123b; font-size: 14px; font-weight: 600; }
+  @media (min-width: 900px) {
+    .bt { grid-template-columns: minmax(0, 1fr) 370px; }
+    .bt-stage { height: 100%; min-height: clamp(480px, calc(100svh - 280px), 680px); }
+    .bt-panel { display: flex; flex-direction: column; justify-content: center; padding: 28px 26px; }
+    .bt-say { font-size: 19px; line-height: 1.42; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bt * { transition: none !important; } }
+</style>

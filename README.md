@@ -140,3 +140,14 @@ Tre strumenti per i potenziali clienti: **check-up del sito** (`/strumenti/check
 - La palette dal logo lavora solo nel browser.
 - I contatti arrivano nel form Netlify **strumenti-gratuiti** (campo `source` = check-up / gara / palette). Il regalo del "gratta e scopri" si cambia in `src/data/strumenti.ts`.
 - Piano gratuito Netlify: ogni deploy in produzione costa 15 crediti su 300 al mese. Meglio raggruppare le modifiche in pochi push (i deploy preview dei branch sono gratuiti).
+
+## Minigioco "Costruisci la tua bottega" (/consiglio)
+
+Il visitatore risponde a 4 domande; a ogni risposta Manuel prende un oggetto dal banco e monta un pezzo della bottega. Alla fine c'è il modulo contatti.
+
+- `src/components/chat/Bottega.astro`: struttura e stile. `src/scripts/bottega/gioco.js`: domande, testi, consigli e invio. `src/scripts/bottega/scena.js`: scena 3D (three.js).
+- `public/bottega/`: personaggio, immagini e luci precalcolate. Il personaggio viene da Microsoft Rocketbox (licenza MIT): **non togliere** `LICENZA-personaggi.txt`.
+- Il 3D (poco più di 1 MB) si scarica solo dopo aver premuto "Gioca". Se il dispositivo non lo supporta, si risponde con i bottoni e il contatto arriva lo stesso.
+- I contatti arrivano nel form Netlify **chiedi-a-bit** (nome lasciato uguale per non perdere le notifiche già impostate). Un campo nuovo va aggiunto sia in `gioco.js` sia nel form nascosto di `consiglio.astro`.
+- `tools/bottega/`: gli script Blender/Python con cui sono stati creati scena, luci e personaggio. Non servono alla build.
+- La versione precedente (Bit sulla mappa 2D, `BitAdvisorMap.astro`) resta nella cronologia di Git, fino al commit "Update 14/12/2026".

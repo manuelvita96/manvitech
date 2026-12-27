@@ -83,8 +83,9 @@ const jsonLd = {
   <Faq items={service.data.faq} title="Domande frequenti" compact={false} />
 
   {service.id === 'consulenza-sito-esistente' && (
-    <form name="lead-magnet-checklist" data-netlify="true" hidden>
+    <form name="lead-magnet-checklist" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="lead-magnet-checklist" />
+      <input name="bot-field" />
       <input name="email" />
     </form>
   )}
